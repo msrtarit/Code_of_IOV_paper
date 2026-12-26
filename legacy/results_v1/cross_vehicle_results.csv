@@ -1,0 +1,4 @@
+Strategy,Within_Domain_Ford_BinF1,Cross_Domain_Kia_All_BinF1,Cross_Domain_Kia_Shared_BinF1,Retention_Pct
+Standard Attention (ID-Locked),1.0,0.3813,0.4558,38.1
+Behavioral-Only (No IDs),1.0,0.3413,0.4032,34.1
+GRL-BSAN (Proposed),1.0,0.4199,0.4981,42.0

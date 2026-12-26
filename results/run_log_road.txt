@@ -1,0 +1,132 @@
+Config: {"epochs": 40, "batch_size": 256, "lr": 0.001, "weight_decay": 0.0001, "d_model": 32, "n_heads": 4, "n_layers": 2, "dropout": 0.1, "grl_max_lambda": 1.0, "grl_dom_weight": 0.3, "repeats": 5, "raw_repeats": 3, "raw_subsample": 20000, "car_rows_per_file": 200000, "xai_n_explain": 80, "xai_nsamples": 300, "k_top": 3} {"benign": 12000, "attack_cap": 1500, "repeats": 3}
+
+=== R0 ROAD audit ===
+Dataset            Class  Raw_Frames  Captures  Unique_Signatures  Unique_CAN_IDs  Reduction_Pct
+   ROAD           BENIGN     1633549        16             232452             109      85.770124
+   ROAD          Fuzzing        1055         3                592             592      43.886256
+   ROAD CorrelatedSignal        5488         3                  1               1      99.981778
+   ROAD   MaxSpeedometer       11689         3              10559               1       9.667208
+   ROAD   ReverseLightOn        8032         3               5994               1      25.373506
+   ROAD  ReverseLightOff        5476         3               1525               1      72.151205
+   ROAD   MaxCoolantTemp          43         1                  1               1      97.674419
+   ROAD            Total     1665332        16             251025             662      84.926429
+           Class Attack_CAN_IDs  Attack_IDs_Seen_In_Benign  Benign_Frames_With_Same_IDs  Attack_Signatures_Also_Benign
+         Fuzzing        592 IDs                         39                      1116340                              5
+CorrelatedSignal          0x6e0                          1                        64081                              1
+  MaxSpeedometer           0xd0                          1                        44378                              1
+  ReverseLightOn           0xd0                          1                        44378                              1
+ ReverseLightOff           0xd0                          1                        44378                             91
+  MaxCoolantTemp          0x4e7                          1                         6916                              0
+Subsample class counts: {'BENIGN': 12000, 'CorrelatedSignal': 1500, 'MaxSpeedometer': 1500, 'ReverseLightOn': 1500, 'ReverseLightOff': 1500, 'Fuzzing': 1055}
+Deduplicated subsample: 9730 frames; class counts [5534, 592, 1, 1476, 1324, 803]
+
+=== R1 ROAD protocols, per-frame features ===
+  [ROAD P1] repeat 0 Signature-Lookup MacroF1=0.6299 AttackF1=0.6547 AttackRecall=0.4867 FPR=0.00017
+  [ROAD P1] repeat 0 ID-Lookup       MacroF1=0.5123 AttackF1=0.9187 AttackRecall=0.9483 FPR=0.06825
+  [ROAD P1] repeat 0 RandomForest    MacroF1=0.9989 AttackF1=0.9988 AttackRecall=0.9999 FPR=0.00133
+  [ROAD P1] repeat 0 XGBoost         MacroF1=0.9991 AttackF1=0.9989 AttackRecall=1.0000 FPR=0.00125
+  [ROAD P1] repeat 0 BSAN            MacroF1=0.9941 AttackF1=0.9933 AttackRecall=0.9993 FPR=0.00750
+  [ROAD P1] repeat 1 Signature-Lookup MacroF1=0.6286 AttackF1=0.6539 AttackRecall=0.4859 FPR=0.00017
+  [ROAD P1] repeat 1 ID-Lookup       MacroF1=0.5145 AttackF1=0.9201 AttackRecall=0.9507 FPR=0.06808
+  [ROAD P1] repeat 1 RandomForest    MacroF1=0.9989 AttackF1=0.9988 AttackRecall=0.9999 FPR=0.00133
+  [ROAD P1] repeat 1 XGBoost         MacroF1=0.9994 AttackF1=0.9993 AttackRecall=1.0000 FPR=0.00083
+  [ROAD P1] repeat 1 BSAN            MacroF1=0.9935 AttackF1=0.9925 AttackRecall=0.9996 FPR=0.00858
+  [ROAD P1] repeat 2 Signature-Lookup MacroF1=0.6321 AttackF1=0.6580 AttackRecall=0.4904 FPR=0.00008
+  [ROAD P1] repeat 2 ID-Lookup       MacroF1=0.5102 AttackF1=0.9174 AttackRecall=0.9459 FPR=0.06825
+  [ROAD P1] repeat 2 RandomForest    MacroF1=0.9989 AttackF1=0.9988 AttackRecall=0.9999 FPR=0.00133
+  [ROAD P1] repeat 2 XGBoost         MacroF1=0.9993 AttackF1=0.9992 AttackRecall=1.0000 FPR=0.00092
+  [ROAD P1] repeat 2 BSAN            MacroF1=0.9946 AttackF1=0.9939 AttackRecall=0.9994 FPR=0.00692
+  [ROAD P2] repeat 0 Signature-Lookup MacroF1=0.1288 AttackF1=0.0000 AttackRecall=0.0000 FPR=0.00000
+  [ROAD P2] repeat 0 ID-Lookup       MacroF1=0.2216 AttackF1=0.7116 AttackRecall=0.6381 FPR=0.09142
+  [ROAD P2] repeat 0 RandomForest    MacroF1=0.8225 AttackF1=0.8798 AttackRecall=0.7872 FPR=0.00133
+  [ROAD P2] repeat 0 XGBoost         MacroF1=0.8232 AttackF1=0.8806 AttackRecall=0.7874 FPR=0.00050
+  [ROAD P2] repeat 0 BSAN            MacroF1=0.8170 AttackF1=0.8736 AttackRecall=0.7868 FPR=0.00850
+  [ROAD P2] repeat 1 Signature-Lookup MacroF1=0.1288 AttackF1=0.0000 AttackRecall=0.0000 FPR=0.00000
+  [ROAD P2] repeat 1 ID-Lookup       MacroF1=0.2189 AttackF1=0.6914 AttackRecall=0.6380 FPR=0.12200
+  [ROAD P2] repeat 1 RandomForest    MacroF1=0.8226 AttackF1=0.8800 AttackRecall=0.7872 FPR=0.00117
+  [ROAD P2] repeat 1 XGBoost         MacroF1=0.8228 AttackF1=0.8803 AttackRecall=0.7874 FPR=0.00092
+  [ROAD P2] repeat 1 BSAN            MacroF1=0.8177 AttackF1=0.8745 AttackRecall=0.7870 FPR=0.00758
+  [ROAD P2] repeat 2 Signature-Lookup MacroF1=0.1288 AttackF1=0.0000 AttackRecall=0.0000 FPR=0.00000
+  [ROAD P2] repeat 2 ID-Lookup       MacroF1=0.2179 AttackF1=0.6850 AttackRecall=0.6381 FPR=0.13225
+  [ROAD P2] repeat 2 RandomForest    MacroF1=0.8225 AttackF1=0.8798 AttackRecall=0.7872 FPR=0.00133
+  [ROAD P2] repeat 2 XGBoost         MacroF1=0.8226 AttackF1=0.8800 AttackRecall=0.7874 FPR=0.00125
+  [ROAD P2] repeat 2 BSAN            MacroF1=0.8070 AttackF1=0.8739 AttackRecall=0.7867 FPR=0.00800
+  [ROAD P3] repeat 0 Signature-Lookup MacroF1=0.1208 AttackF1=0.0000 AttackRecall=0.0000 FPR=0.00036
+  [ROAD P3] repeat 0 ID-Lookup       MacroF1=0.2447 AttackF1=0.8885 AttackRecall=0.8589 FPR=0.05656
+  [ROAD P3] repeat 0 RandomForest    MacroF1=0.8319 AttackF1=0.9982 AttackRecall=0.9995 FPR=0.00235
+  [ROAD P3] repeat 0 XGBoost         MacroF1=0.8321 AttackF1=0.9986 AttackRecall=0.9998 FPR=0.00199
+  [ROAD P3] repeat 0 BSAN            MacroF1=0.8267 AttackF1=0.9912 AttackRecall=0.9988 FPR=0.01247
+  [ROAD P3] repeat 1 Signature-Lookup MacroF1=0.1209 AttackF1=0.0000 AttackRecall=0.0000 FPR=0.00000
+  [ROAD P3] repeat 1 ID-Lookup       MacroF1=0.2447 AttackF1=0.8885 AttackRecall=0.8589 FPR=0.05656
+  [ROAD P3] repeat 1 RandomForest    MacroF1=0.8317 AttackF1=0.9980 AttackRecall=0.9995 FPR=0.00271
+  [ROAD P3] repeat 1 XGBoost         MacroF1=0.8323 AttackF1=0.9988 AttackRecall=0.9998 FPR=0.00163
+  [ROAD P3] repeat 1 BSAN            MacroF1=0.8272 AttackF1=0.9916 AttackRecall=0.9976 FPR=0.01102
+  [ROAD P3] repeat 2 Signature-Lookup MacroF1=0.1208 AttackF1=0.0000 AttackRecall=0.0000 FPR=0.00018
+  [ROAD P3] repeat 2 ID-Lookup       MacroF1=0.2448 AttackF1=0.8887 AttackRecall=0.8589 FPR=0.05620
+  [ROAD P3] repeat 2 RandomForest    MacroF1=0.8317 AttackF1=0.9980 AttackRecall=0.9995 FPR=0.00271
+  [ROAD P3] repeat 2 XGBoost         MacroF1=0.8323 AttackF1=0.9988 AttackRecall=0.9998 FPR=0.00163
+  [ROAD P3] repeat 2 BSAN            MacroF1=0.8244 AttackF1=0.9889 AttackRecall=0.9990 FPR=0.01626
+  [ROAD P4] repeat 0 Signature-Lookup MacroF1=0.4794 AttackF1=0.5154 AttackRecall=0.3473 FPR=0.00017
+  [ROAD P4] repeat 0 ID-Lookup       MacroF1=0.5527 AttackF1=0.9256 AttackRecall=0.9613 FPR=0.06808
+  [ROAD P4] repeat 0 RandomForest    MacroF1=0.9707 AttackF1=0.9691 AttackRecall=0.9434 FPR=0.00208
+  [ROAD P4] repeat 0 XGBoost         MacroF1=0.9533 AttackF1=0.9540 AttackRecall=0.9161 FPR=0.00258
+  [ROAD P4] repeat 0 BSAN            MacroF1=0.9451 AttackF1=0.9461 AttackRecall=0.9086 FPR=0.00708
+  [ROAD P4] repeat 1 Signature-Lookup MacroF1=0.4794 AttackF1=0.5154 AttackRecall=0.3473 FPR=0.00017
+  [ROAD P4] repeat 1 ID-Lookup       MacroF1=0.5527 AttackF1=0.9256 AttackRecall=0.9613 FPR=0.06808
+  [ROAD P4] repeat 1 RandomForest    MacroF1=0.9697 AttackF1=0.9682 AttackRecall=0.9416 FPR=0.00208
+  [ROAD P4] repeat 1 XGBoost         MacroF1=0.9533 AttackF1=0.9540 AttackRecall=0.9161 FPR=0.00258
+  [ROAD P4] repeat 1 BSAN            MacroF1=0.9570 AttackF1=0.9559 AttackRecall=0.9283 FPR=0.00817
+  [ROAD P4] repeat 2 Signature-Lookup MacroF1=0.4794 AttackF1=0.5154 AttackRecall=0.3473 FPR=0.00017
+  [ROAD P4] repeat 2 ID-Lookup       MacroF1=0.5527 AttackF1=0.9256 AttackRecall=0.9613 FPR=0.06808
+  [ROAD P4] repeat 2 RandomForest    MacroF1=0.9716 AttackF1=0.9700 AttackRecall=0.9451 FPR=0.00208
+  [ROAD P4] repeat 2 XGBoost         MacroF1=0.9533 AttackF1=0.9540 AttackRecall=0.9161 FPR=0.00258
+  [ROAD P4] repeat 2 BSAN            MacroF1=0.9423 AttackF1=0.9430 AttackRecall=0.9012 FPR=0.00600
+
+=== R2 ROAD protocols, per-frame + per-identifier context features ===
+  [ROAD P1 +ctx] repeat 0 RandomForest    MacroF1=0.9990 AttackF1=0.9989 AttackRecall=0.9999 FPR=0.00125
+  [ROAD P1 +ctx] repeat 0 XGBoost         MacroF1=0.9989 AttackF1=0.9987 AttackRecall=0.9999 FPR=0.00142
+  [ROAD P1 +ctx] repeat 0 BSAN            MacroF1=0.9923 AttackF1=0.9923 AttackRecall=0.9991 FPR=0.00858
+  [ROAD P1 +ctx] repeat 1 RandomForest    MacroF1=0.9989 AttackF1=0.9988 AttackRecall=0.9999 FPR=0.00133
+  [ROAD P1 +ctx] repeat 1 XGBoost         MacroF1=0.9991 AttackF1=0.9990 AttackRecall=0.9999 FPR=0.00108
+  [ROAD P1 +ctx] repeat 1 BSAN            MacroF1=0.9800 AttackF1=0.9919 AttackRecall=0.9996 FPR=0.00933
+  [ROAD P1 +ctx] repeat 2 RandomForest    MacroF1=0.9989 AttackF1=0.9988 AttackRecall=0.9999 FPR=0.00133
+  [ROAD P1 +ctx] repeat 2 XGBoost         MacroF1=0.9992 AttackF1=0.9991 AttackRecall=1.0000 FPR=0.00108
+  [ROAD P1 +ctx] repeat 2 BSAN            MacroF1=0.9932 AttackF1=0.9922 AttackRecall=0.9994 FPR=0.00892
+  [ROAD P4 +ctx] repeat 0 RandomForest    MacroF1=0.9691 AttackF1=0.9679 AttackRecall=0.9409 FPR=0.00192
+  [ROAD P4 +ctx] repeat 0 XGBoost         MacroF1=0.9529 AttackF1=0.9536 AttackRecall=0.9154 FPR=0.00267
+  [ROAD P4 +ctx] repeat 0 BSAN            MacroF1=0.9503 AttackF1=0.9499 AttackRecall=0.9135 FPR=0.00583
+  [ROAD P4 +ctx] repeat 1 RandomForest    MacroF1=0.9737 AttackF1=0.9721 AttackRecall=0.9498 FPR=0.00250
+  [ROAD P4 +ctx] repeat 1 XGBoost         MacroF1=0.9529 AttackF1=0.9536 AttackRecall=0.9154 FPR=0.00267
+  [ROAD P4 +ctx] repeat 1 BSAN            MacroF1=0.9439 AttackF1=0.9511 AttackRecall=0.9193 FPR=0.00817
+  [ROAD P4 +ctx] repeat 2 RandomForest    MacroF1=0.9790 AttackF1=0.9773 AttackRecall=0.9592 FPR=0.00217
+  [ROAD P4 +ctx] repeat 2 XGBoost         MacroF1=0.9529 AttackF1=0.9536 AttackRecall=0.9154 FPR=0.00267
+  [ROAD P4 +ctx] repeat 2 BSAN            MacroF1=0.9395 AttackF1=0.9404 AttackRecall=0.8998 FPR=0.00817
+                  Protocol             Features            Model  Macro_F1_Mean  Macro_F1_Std  Attack_F1_Mean  Attack_F1_Std  Attack_Recall_Mean  Attack_Recall_Std  Benign_FPR_Mean  Benign_FPR_Std  Attack_AUROC_Mean  Attack_AUROC_Std
+     P1 Random frame split           Frame (13) Signature-Lookup       0.630202      0.001751        0.655529       0.002212            0.487692           0.002411         0.000139        0.000048           0.743777      1.229200e-03
+     P1 Random frame split           Frame (13)        ID-Lookup       0.512307      0.002165        0.918745       0.001326            0.948264           0.002410         0.068194        0.000096           0.940035      1.246718e-03
+     P1 Random frame split           Frame (13)     RandomForest       0.998940      0.000000        0.998796       0.000000            0.999858           0.000000         0.001333        0.000000           0.999878      2.302649e-05
+     P1 Random frame split           Frame (13)          XGBoost       0.999251      0.000165        0.999150       0.000187            1.000000           0.000000         0.001000        0.000220           0.999959      4.480801e-06
+     P1 Random frame split           Frame (13)             BSAN       0.994079      0.000582        0.993239       0.000667            0.999433           0.000142         0.007667        0.000846           0.999354      7.122086e-05
+P2 Signature-grouped split           Frame (13) Signature-Lookup       0.128804      0.000000        0.000000       0.000000            0.000000           0.000000         0.000000        0.000000           0.500000      0.000000e+00
+P2 Signature-grouped split           Frame (13)        ID-Lookup       0.219468      0.001945        0.695993       0.013847            0.638082           0.000082         0.115222        0.021244           0.761430      1.063322e-02
+P2 Signature-grouped split           Frame (13)     RandomForest       0.822512      0.000072        0.879888       0.000080            0.787243           0.000000         0.001278        0.000096           0.993963      1.620292e-03
+P2 Signature-grouped split           Frame (13)          XGBoost       0.822865      0.000281        0.880302       0.000315            0.787385           0.000000         0.000889        0.000376           0.898858      5.836296e-03
+P2 Signature-grouped split           Frame (13)             BSAN       0.813925      0.005981        0.874013       0.000427            0.786818           0.000142         0.008028        0.000459           0.871620      7.248979e-02
+  P3 Deduplicated CV (CAD)           Frame (13) Signature-Lookup       0.120837      0.000014        0.000000       0.000000            0.000000           0.000000         0.000181        0.000181           0.499910      9.035056e-05
+  P3 Deduplicated CV (CAD)           Frame (13)        ID-Lookup       0.244749      0.000018        0.888524       0.000126            0.858913           0.000000         0.056439        0.000209           0.901237      1.043278e-04
+  P3 Deduplicated CV (CAD)           Frame (13)     RandomForest       0.831733      0.000113        0.998057       0.000137            0.999523           0.000000         0.002590        0.000209           0.999665      1.363426e-06
+  P3 Deduplicated CV (CAD)           Frame (13)          XGBoost       0.832255      0.000103        0.998730       0.000137            0.999762           0.000000         0.001747        0.000209           0.999671      2.116401e-05
+  P3 Deduplicated CV (CAD)           Frame (13)             BSAN       0.826099      0.001462        0.990584       0.001458            0.998491           0.000766         0.013251        0.002706           0.998659      3.555186e-04
+ P4 Capture-held-out split           Frame (13) Signature-Lookup       0.479426      0.000000        0.515410       0.000000            0.347271           0.000000         0.000167        0.000000           0.673552      0.000000e+00
+ P4 Capture-held-out split           Frame (13)        ID-Lookup       0.552697      0.000000        0.925618       0.000000            0.961304           0.000000         0.068083        0.000000           0.946610      0.000000e+00
+ P4 Capture-held-out split           Frame (13)     RandomForest       0.970655      0.000979        0.969107       0.000938            0.943397           0.001772         0.002083        0.000000           0.999275      2.284633e-05
+ P4 Capture-held-out split           Frame (13)          XGBoost       0.953266      0.000000        0.954019       0.000000            0.916088           0.000000         0.002583        0.000000           0.999048      0.000000e+00
+ P4 Capture-held-out split           Frame (13)             BSAN       0.948139      0.007810        0.948339       0.006751            0.912686           0.013997         0.007083        0.001083           0.996210      2.939479e-03
+     P1 Random frame split Frame + context (16)     RandomForest       0.998961      0.000036        0.998820       0.000041            0.999858           0.000000         0.001306        0.000048           0.999862      2.880640e-07
+     P1 Random frame split Frame + context (16)          XGBoost       0.999065      0.000165        0.998938       0.000187            0.999906           0.000082         0.001194        0.000192           0.999948      8.352591e-07
+     P1 Random frame split Frame + context (16)             BSAN       0.988482      0.007385        0.992143       0.000212            0.999386           0.000217         0.008944        0.000376           0.998883      1.262768e-04
+ P4 Capture-held-out split Frame + context (16)     RandomForest       0.973909      0.004945        0.972464       0.004710            0.949965           0.009143         0.002194        0.000293           0.999337      2.297830e-05
+ P4 Capture-held-out split Frame + context (16)          XGBoost       0.952895      0.000000        0.953562       0.000000            0.915379           0.000000         0.002667        0.000000           0.999042      0.000000e+00
+ P4 Capture-held-out split Frame + context (16)             BSAN       0.944567      0.005452        0.947120       0.005873            0.910891           0.010045         0.007389        0.001347           0.997346      7.958722e-04
+
+Total ROAD runtime: 88.4 min

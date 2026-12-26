@@ -1,0 +1,178 @@
+Config: {"epochs": 40, "batch_size": 256, "lr": 0.001, "weight_decay": 0.0001, "d_model": 32, "n_heads": 4, "n_layers": 2, "dropout": 0.1, "grl_max_lambda": 1.0, "grl_dom_weight": 0.3, "repeats": 5, "raw_repeats": 3, "raw_subsample": 20000, "car_rows_per_file": 200000, "xai_n_explain": 80, "xai_nsamples": 300, "k_top": 3}
+Python 3.14.7 | torch 2.15.0+cpu | CPU: AMD64 Family 25 Model 80 Stepping 0, AuthenticAMD
+
+=== E0 Dataset audit ===
+    Dataset          Class  Raw_Frames  Unique_Signatures  Unique_CAN_IDs  Reduction_Pct
+ CICIoV2024         BENIGN     1223737               3547              72      99.710150
+ CICIoV2024            DoS       74663                 21               1      99.971874
+ CICIoV2024            GAS        9991                  2               1      99.979982
+ CICIoV2024            RPM       54900                 10               2      99.981785
+ CICIoV2024          SPEED       24951                  5               2      99.979961
+ CICIoV2024 STEERING_WHEEL       19977                  3               1      99.984983
+Car-Hacking         BENIGN      632833              53373              31      91.566021
+Car-Hacking            DoS       48687                  1               1      99.997946
+Car-Hacking            RPM       37008                  1               1      99.997298
+Car-Hacking           Gear       36905                  1               1      99.997290
+Car-Hacking          Fuzzy       29328              29328            2048       0.000000
+ CICIoV2024          Total     1408219               3588              77      99.745210
+Car-Hacking          Total      784761              82704            2048      89.461250
+CICIoV2024 signatures carrying >1 label: 0
+         Class Attack_CAN_IDs  Benign_Frames_With_Same_IDs
+           DoS            291                            0
+           GAS            513                            0
+           RPM        476 513                            0
+         SPEED        344 513                            0
+STEERING_WHEEL            128                            0
+CICIoV2024 raw data hash: f4bd8636fdbaf85d
+
+=== E2 Model comparison under P3 (repeated stratified 5-fold, deduplicated) ===
+  [E2] repeat 0 Signature-Lookup MacroF1=0.1657 AttackF1=0.0000 AttackRecall=0.0000 FPR=0.00000
+  [E2] repeat 0 ID-Lookup       MacroF1=0.7931 AttackF1=1.0000 AttackRecall=1.0000 FPR=0.00000
+  [E2] repeat 0 RandomForest    MacroF1=0.6715 AttackF1=0.9231 AttackRecall=0.8780 FPR=0.00028
+  [E2] repeat 0 XGBoost         MacroF1=0.7641 AttackF1=0.9176 AttackRecall=0.9512 FPR=0.00141
+  [E2] repeat 0 MLP             MacroF1=0.7000 AttackF1=0.8642 AttackRecall=0.8537 FPR=0.00141
+  [E2] repeat 0 1D-CNN          MacroF1=0.2342 AttackF1=0.3678 AttackRecall=0.3902 FPR=0.00846
+  [E2] repeat 0 LSTM            MacroF1=0.3175 AttackF1=0.6744 AttackRecall=0.7073 FPR=0.00451
+  [E2] repeat 0 Self-Attention  MacroF1=0.3885 AttackF1=0.7945 AttackRecall=0.7073 FPR=0.00085
+  [E2] repeat 0 BSAN            MacroF1=0.6429 AttackF1=0.8276 AttackRecall=0.8780 FPR=0.00282
+  [E2] repeat 0 GRL-BSAN        MacroF1=0.5232 AttackF1=0.7865 AttackRecall=0.8537 FPR=0.00367
+  [E2] repeat 1 Signature-Lookup MacroF1=0.1657 AttackF1=0.0000 AttackRecall=0.0000 FPR=0.00000
+  [E2] repeat 1 ID-Lookup       MacroF1=0.7931 AttackF1=1.0000 AttackRecall=1.0000 FPR=0.00000
+  [E2] repeat 1 RandomForest    MacroF1=0.6271 AttackF1=0.9250 AttackRecall=0.9024 FPR=0.00056
+  [E2] repeat 1 XGBoost         MacroF1=0.7180 AttackF1=0.9070 AttackRecall=0.9512 FPR=0.00169
+  [E2] repeat 1 MLP             MacroF1=0.7210 AttackF1=0.8861 AttackRecall=0.8537 FPR=0.00085
+  [E2] repeat 1 1D-CNN          MacroF1=0.2444 AttackF1=0.5000 AttackRecall=0.6341 FPR=0.01043
+  [E2] repeat 1 LSTM            MacroF1=0.4200 AttackF1=0.6667 AttackRecall=0.6829 FPR=0.00423
+  [E2] repeat 1 Self-Attention  MacroF1=0.3823 AttackF1=0.8312 AttackRecall=0.7805 FPR=0.00113
+  [E2] repeat 1 BSAN            MacroF1=0.6760 AttackF1=0.8235 AttackRecall=0.8537 FPR=0.00254
+  [E2] repeat 1 GRL-BSAN        MacroF1=0.5531 AttackF1=0.8333 AttackRecall=0.8537 FPR=0.00226
+  [E2] repeat 2 Signature-Lookup MacroF1=0.1657 AttackF1=0.0000 AttackRecall=0.0000 FPR=0.00000
+  [E2] repeat 2 ID-Lookup       MacroF1=0.7751 AttackF1=1.0000 AttackRecall=1.0000 FPR=0.00000
+  [E2] repeat 2 RandomForest    MacroF1=0.6772 AttackF1=0.9500 AttackRecall=0.9268 FPR=0.00028
+  [E2] repeat 2 XGBoost         MacroF1=0.7658 AttackF1=0.9524 AttackRecall=0.9756 FPR=0.00085
+  [E2] repeat 2 MLP             MacroF1=0.7455 AttackF1=0.8675 AttackRecall=0.8780 FPR=0.00169
+  [E2] repeat 2 1D-CNN          MacroF1=0.2524 AttackF1=0.4742 AttackRecall=0.5610 FPR=0.00930
+  [E2] repeat 2 LSTM            MacroF1=0.3109 AttackF1=0.6742 AttackRecall=0.7317 FPR=0.00507
+  [E2] repeat 2 Self-Attention  MacroF1=0.4146 AttackF1=0.8451 AttackRecall=0.7317 FPR=0.00000
+  [E2] repeat 2 BSAN            MacroF1=0.6480 AttackF1=0.8506 AttackRecall=0.9024 FPR=0.00254
+  [E2] repeat 2 GRL-BSAN        MacroF1=0.6159 AttackF1=0.8182 AttackRecall=0.8780 FPR=0.00310
+  [E2] repeat 3 Signature-Lookup MacroF1=0.1657 AttackF1=0.0000 AttackRecall=0.0000 FPR=0.00000
+  [E2] repeat 3 ID-Lookup       MacroF1=0.7931 AttackF1=1.0000 AttackRecall=1.0000 FPR=0.00000
+  [E2] repeat 3 RandomForest    MacroF1=0.6425 AttackF1=0.9250 AttackRecall=0.9024 FPR=0.00056
+  [E2] repeat 3 XGBoost         MacroF1=0.8174 AttackF1=0.9512 AttackRecall=0.9512 FPR=0.00056
+  [E2] repeat 3 MLP             MacroF1=0.6707 AttackF1=0.8395 AttackRecall=0.8293 FPR=0.00169
+  [E2] repeat 3 1D-CNN          MacroF1=0.2550 AttackF1=0.4742 AttackRecall=0.5610 FPR=0.00930
+  [E2] repeat 3 LSTM            MacroF1=0.3460 AttackF1=0.7381 AttackRecall=0.7561 FPR=0.00338
+  [E2] repeat 3 Self-Attention  MacroF1=0.4362 AttackF1=0.7733 AttackRecall=0.7073 FPR=0.00141
+  [E2] repeat 3 BSAN            MacroF1=0.5994 AttackF1=0.8471 AttackRecall=0.8780 FPR=0.00226
+  [E2] repeat 3 GRL-BSAN        MacroF1=0.6301 AttackF1=0.8434 AttackRecall=0.8537 FPR=0.00197
+  [E2] repeat 4 Signature-Lookup MacroF1=0.1657 AttackF1=0.0000 AttackRecall=0.0000 FPR=0.00000
+  [E2] repeat 4 ID-Lookup       MacroF1=0.7751 AttackF1=1.0000 AttackRecall=1.0000 FPR=0.00000
+  [E2] repeat 4 RandomForest    MacroF1=0.6475 AttackF1=0.9114 AttackRecall=0.8780 FPR=0.00056
+  [E2] repeat 4 XGBoost         MacroF1=0.7145 AttackF1=0.9091 AttackRecall=0.9756 FPR=0.00197
+  [E2] repeat 4 MLP             MacroF1=0.7240 AttackF1=0.8395 AttackRecall=0.8293 FPR=0.00169
+  [E2] repeat 4 1D-CNN          MacroF1=0.2357 AttackF1=0.4000 AttackRecall=0.4634 FPR=0.00987
+  [E2] repeat 4 LSTM            MacroF1=0.3308 AttackF1=0.6667 AttackRecall=0.7073 FPR=0.00479
+  [E2] repeat 4 Self-Attention  MacroF1=0.3806 AttackF1=0.7733 AttackRecall=0.7073 FPR=0.00141
+  [E2] repeat 4 BSAN            MacroF1=0.6241 AttackF1=0.8667 AttackRecall=0.9512 FPR=0.00282
+  [E2] repeat 4 GRL-BSAN        MacroF1=0.5863 AttackF1=0.8261 AttackRecall=0.9268 FPR=0.00367
+           Model  Macro_F1_Mean  Macro_F1_Std  Attack_F1_Mean  Attack_Recall_Mean  Benign_FPR_Mean
+Signature-Lookup       0.165709      0.000000        0.000000            0.000000         0.000000
+       ID-Lookup       0.785898      0.009828        1.000000            1.000000         0.000000
+    RandomForest       0.653145      0.020832        0.926894            0.897561         0.000451
+         XGBoost       0.755954      0.042151        0.927463            0.960976         0.001297
+             MLP       0.712233      0.028294        0.859351            0.848780         0.001466
+          1D-CNN       0.244347      0.009446        0.443254            0.521951         0.009473
+            LSTM       0.345051      0.043992        0.684001            0.717073         0.004398
+  Self-Attention       0.400428      0.024208        0.803485            0.726829         0.000959
+            BSAN       0.638080      0.028523        0.843083            0.892683         0.002594
+        GRL-BSAN       0.581730      0.044099        0.821498            0.873171         0.002932
+              Comparison  Mean_Diff_Attack_F1  Corrected_t  Corrected_p   Wilcoxon_p  n_folds
+BSAN vs Signature-Lookup             0.843526    16.948482 7.388498e-15 1.210210e-05       25
+       BSAN vs ID-Lookup            -0.156474    -3.143932 4.397603e-03 3.949292e-05       25
+    BSAN vs RandomForest            -0.077886    -1.128287 2.703518e-01 7.776649e-03       25
+         BSAN vs XGBoost            -0.085711    -1.432872 1.647928e-01 2.271909e-03       25
+             BSAN vs MLP            -0.019310    -0.340052 7.367753e-01 4.868936e-01       25
+          BSAN vs 1D-CNN             0.407936     4.350910 2.164055e-04 5.960464e-08       25
+            BSAN vs LSTM             0.151705     2.382592 2.546056e-02 6.759695e-05       25
+  BSAN vs Self-Attention             0.042598     0.735589 4.691093e-01 1.299142e-01       25
+        BSAN vs GRL-BSAN             0.016843     0.404333 6.895486e-01 5.227810e-01       25
+
+=== E3 Ablation under P3 ===
+  [Bytes only] repeat 0 BSAN            MacroF1=0.4347 AttackF1=0.5714 AttackRecall=0.9268 FPR=0.01522
+  [Bytes only] repeat 1 BSAN            MacroF1=0.4754 AttackF1=0.5469 AttackRecall=0.8537 FPR=0.01466
+  [Bytes only] repeat 2 BSAN            MacroF1=0.4694 AttackF1=0.5714 AttackRecall=0.9268 FPR=0.01522
+  [Bytes only] repeat 3 BSAN            MacroF1=0.5091 AttackF1=0.6261 AttackRecall=0.8780 FPR=0.01071
+  [Bytes only] repeat 4 BSAN            MacroF1=0.5327 AttackF1=0.5946 AttackRecall=0.8049 FPR=0.01043
+  [Bytes + ID] repeat 0 BSAN            MacroF1=0.6013 AttackF1=0.7723 AttackRecall=0.9512 FPR=0.00592
+  [Bytes + ID] repeat 1 BSAN            MacroF1=0.6474 AttackF1=0.7800 AttackRecall=0.9512 FPR=0.00564
+  [Bytes + ID] repeat 2 BSAN            MacroF1=0.5171 AttackF1=0.6923 AttackRecall=0.8780 FPR=0.00761
+  [Bytes + ID] repeat 3 BSAN            MacroF1=0.5899 AttackF1=0.7955 AttackRecall=0.8537 FPR=0.00338
+  [Bytes + ID] repeat 4 BSAN            MacroF1=0.5198 AttackF1=0.7527 AttackRecall=0.8537 FPR=0.00479
+  [Bytes + statistics] repeat 0 BSAN            MacroF1=0.6211 AttackF1=0.6733 AttackRecall=0.8293 FPR=0.00733
+  [Bytes + statistics] repeat 1 BSAN            MacroF1=0.6057 AttackF1=0.6531 AttackRecall=0.7805 FPR=0.00705
+  [Bytes + statistics] repeat 2 BSAN            MacroF1=0.4817 AttackF1=0.7234 AttackRecall=0.8293 FPR=0.00536
+  [Bytes + statistics] repeat 3 BSAN            MacroF1=0.5466 AttackF1=0.6739 AttackRecall=0.7561 FPR=0.00564
+  [Bytes + statistics] repeat 4 BSAN            MacroF1=0.4979 AttackF1=0.7010 AttackRecall=0.8293 FPR=0.00620
+  [Full (ID + bytes + statistics)] repeat 0 BSAN            MacroF1=0.6453 AttackF1=0.8372 AttackRecall=0.8780 FPR=0.00254
+  [Full (ID + bytes + statistics)] repeat 1 BSAN            MacroF1=0.6732 AttackF1=0.8235 AttackRecall=0.8537 FPR=0.00254
+  [Full (ID + bytes + statistics)] repeat 2 BSAN            MacroF1=0.6674 AttackF1=0.8605 AttackRecall=0.9024 FPR=0.00226
+  [Full (ID + bytes + statistics)] repeat 3 BSAN            MacroF1=0.6096 AttackF1=0.8276 AttackRecall=0.8780 FPR=0.00282
+  [Full (ID + bytes + statistics)] repeat 4 BSAN            MacroF1=0.6170 AttackF1=0.8478 AttackRecall=0.9512 FPR=0.00338
+  [Full, unweighted loss] repeat 0 BSAN            MacroF1=0.3978 AttackF1=0.7945 AttackRecall=0.7073 FPR=0.00085
+  [Full, unweighted loss] repeat 1 BSAN            MacroF1=0.4362 AttackF1=0.8462 AttackRecall=0.8049 FPR=0.00113
+  [Full, unweighted loss] repeat 2 BSAN            MacroF1=0.3916 AttackF1=0.8378 AttackRecall=0.7561 FPR=0.00056
+  [Full, unweighted loss] repeat 3 BSAN            MacroF1=0.4044 AttackF1=0.7733 AttackRecall=0.7073 FPR=0.00141
+  [Full, unweighted loss] repeat 4 BSAN            MacroF1=0.4362 AttackF1=0.7632 AttackRecall=0.7073 FPR=0.00169
+                 Configuration  Macro_F1_Mean  Macro_F1_Std  Attack_F1_Mean  Attack_F1_Std  Attack_Recall_Mean  Attack_Recall_Std  Benign_FPR_Mean  Benign_FPR_Std
+                    Bytes only       0.484259      0.037816        0.582083       0.029831            0.878049           0.051740         0.013251        0.002458
+                    Bytes + ID       0.575098      0.056016        0.758546       0.040103            0.897561           0.049985         0.005469        0.001552
+            Bytes + statistics       0.550588      0.062354        0.684935       0.027443            0.804878           0.034493         0.006315        0.000860
+Full (ID + bytes + statistics)       0.642486      0.028744        0.839323       0.015091            0.892683           0.036990         0.002707        0.000428
+         Full, unweighted loss       0.413226      0.021458        0.803001       0.037468            0.736585           0.043631         0.001128        0.000446
+
+=== E4 Cross-vehicle transfer Ford (CICIoV2024) -> Kia (Car-Hacking) ===
+Kia evaluation half composition: {'BENIGN': 26633, 'Fuzzy': 14717, 'Gear': 1, 'RPM': 1}
+  repeat 0 BSAN (with CAN ID)       F1=0.1861 AUROC=0.3307 Recall=0.1092 FPR=0.0354
+  repeat 0 BSAN (no CAN ID)         F1=0.0688 AUROC=0.4555 Recall=0.0370 FPR=0.0219
+  repeat 0 GRL-BSAN (with CAN ID)   F1=0.0988 AUROC=0.4378 Recall=0.0539 FPR=0.0207
+  repeat 0 GRL-BSAN (no CAN ID)     F1=0.0604 AUROC=0.6473 Recall=0.0319 FPR=0.0127
+  repeat 1 BSAN (with CAN ID)       F1=0.1886 AUROC=0.4255 Recall=0.1162 FPR=0.0638
+  repeat 1 BSAN (no CAN ID)         F1=0.3046 AUROC=0.6132 Recall=0.2027 FPR=0.0707
+  repeat 1 GRL-BSAN (with CAN ID)   F1=0.0279 AUROC=0.7157 Recall=0.0148 FPR=0.0255
+  repeat 1 GRL-BSAN (no CAN ID)     F1=0.0281 AUROC=0.6971 Recall=0.0144 FPR=0.0050
+  repeat 2 BSAN (with CAN ID)       F1=0.2672 AUROC=0.6314 Recall=0.1677 FPR=0.0485
+  repeat 2 BSAN (no CAN ID)         F1=0.1469 AUROC=0.3671 Recall=0.0962 FPR=0.1182
+  repeat 2 GRL-BSAN (with CAN ID)   F1=0.0282 AUROC=0.3978 Recall=0.0150 FPR=0.0283
+  repeat 2 GRL-BSAN (no CAN ID)     F1=0.0389 AUROC=0.5845 Recall=0.0203 FPR=0.0134
+  repeat 3 BSAN (with CAN ID)       F1=0.0720 AUROC=0.2117 Recall=0.0466 FPR=0.1366
+  repeat 3 BSAN (no CAN ID)         F1=0.3848 AUROC=0.4970 Recall=0.3701 FPR=0.3057
+  repeat 3 GRL-BSAN (with CAN ID)   F1=0.0841 AUROC=0.5109 Recall=0.0442 FPR=0.0033
+  repeat 3 GRL-BSAN (no CAN ID)     F1=0.0333 AUROC=0.5019 Recall=0.0172 FPR=0.0087
+  repeat 4 BSAN (with CAN ID)       F1=0.2135 AUROC=0.6059 Recall=0.1321 FPR=0.0584
+  repeat 4 BSAN (no CAN ID)         F1=0.0848 AUROC=0.5445 Recall=0.0465 FPR=0.0271
+  repeat 4 GRL-BSAN (with CAN ID)   F1=0.1994 AUROC=0.5312 Recall=0.1160 FPR=0.0263
+  repeat 4 GRL-BSAN (no CAN ID)     F1=0.0523 AUROC=0.3825 Recall=0.0290 FPR=0.0440
+                                            Strategy  Kia_All_F1_mean  Kia_All_F1_std  Kia_All_AUROC_mean  Kia_All_AUROC_std  Kia_All_Recall_mean  Kia_All_Recall_std  Kia_FPR_mean  Kia_FPR_std  Kia_Fuzzy_Recall_mean  Kia_Fuzzy_Recall_std  Fixed_Injections_Flagged_of_3_mean  Fixed_Injections_Flagged_of_3_std
+                                  BSAN (with CAN ID)         0.185506        0.071314            0.441026           0.179196             0.114369            0.044121      0.068547     0.039548               0.114385              0.044127                                 1.0                           0.000000
+                                    BSAN (no CAN ID)         0.197989        0.139989            0.495464           0.092680             0.150486            0.139263      0.108707     0.116779               0.150506              0.139282                                 0.6                           0.547723
+                              GRL-BSAN (with CAN ID)         0.087696        0.070251            0.518664           0.122662             0.048794            0.041431      0.020824     0.010179               0.048801              0.041436                                 1.0                           0.000000
+                                GRL-BSAN (no CAN ID)         0.042615        0.013431            0.562650           0.124336             0.022556            0.007560      0.016754     0.015604               0.022559              0.007561                                 0.0                           0.000000
+             Reference: predict all frames as attack         0.525013             NaN            0.500000                NaN             1.000000                 NaN      1.000000          NaN               1.000000                   NaN                                 3.0                                NaN
+Reference: BSAN trained on labeled Kia (upper bound)         0.999633        0.000044            0.999981           0.000009             0.999348            0.000077      0.000045     0.000017               0.999443              0.000089                                 0.6                           0.547723
+                                  Comparison        Metric  Mean_Diff  Paired_t        p  n
+GRL-BSAN (with CAN ID) vs BSAN (with CAN ID)    Kia_All_F1  -0.097811 -2.107015 0.102836  5
+GRL-BSAN (with CAN ID) vs BSAN (with CAN ID) Kia_All_AUROC   0.077638  0.748338 0.495857  5
+    GRL-BSAN (no CAN ID) vs BSAN (no CAN ID)    Kia_All_F1  -0.155374 -2.289601 0.083894  5
+    GRL-BSAN (no CAN ID) vs BSAN (no CAN ID) Kia_All_AUROC   0.067186  0.976070 0.384298  5
+
+=== E5 Explainability and cross-domain attribution consistency ===
+{'Model': 'BSAN (with CAN ID)', 'n_features': 13, 'K': 3, 'X_cs': 0.6666666666666666, 'X_cs_chance': 0.23076923076923075, 'p_value_vs_chance': np.float64(0.10839160839160839), 'Spearman_rho': np.float64(0.6098901098901099), 'Spearman_p': np.float64(0.02687783442125201), 'Source_TopK': 'ID, NumZeros, Variance', 'Target_TopK': 'ID, NumZeros, D2', 'LIME_SHAP_TopK_Agreement': 0.8333333333333333}
+{'Model': 'GRL-BSAN (with CAN ID)', 'n_features': 13, 'K': 3, 'X_cs': 1.0, 'X_cs_chance': 0.23076923076923075, 'p_value_vs_chance': np.float64(0.003496503496503496), 'Spearman_rho': np.float64(0.8736263736263737), 'Spearman_p': np.float64(9.528897290370499e-05), 'Source_TopK': 'ID, NumZeros, D5', 'Target_TopK': 'ID, NumZeros, D5', 'LIME_SHAP_TopK_Agreement': 0.7}
+{'Model': 'BSAN (no CAN ID)', 'n_features': 12, 'K': 3, 'X_cs': 0.6666666666666666, 'X_cs_chance': 0.25, 'p_value_vs_chance': np.float64(0.1272727272727273), 'Spearman_rho': np.float64(0.7692307692307694), 'Spearman_p': np.float64(0.0034464502618274497), 'Source_TopK': 'NumZeros, Variance, D0', 'Target_TopK': 'D7, Variance, D0', 'LIME_SHAP_TopK_Agreement': 0.5666666666666667}
+{'Model': 'GRL-BSAN (no CAN ID)', 'n_features': 12, 'K': 3, 'X_cs': 0.6666666666666666, 'X_cs_chance': 0.25, 'p_value_vs_chance': np.float64(0.1272727272727273), 'Spearman_rho': np.float64(0.8671328671328673), 'Spearman_p': np.float64(0.00025981184986148103), 'Source_TopK': 'NumZeros, D5, D7', 'Target_TopK': 'NumZeros, D0, D5', 'LIME_SHAP_TopK_Agreement': 0.6666666666666666}
+
+=== E6 Efficiency (CPU) ===
+{'Inference_Parameters': 19270, 'FP32_Size_KB': 75.2734375, 'Single_Frame_Latency_ms_median': 0.7690499996897415, 'Single_Frame_Latency_ms_p99': 1.351648999916506, 'Batched_Throughput_frames_per_s': 20039.080120151935, 'Threads': 1, 'CPU': 'AMD64 Family 25 Model 80 Stepping 0, AuthenticAMD'}
+
+Total runtime: 93.6 min. Results in G:\Course_Materials\PSTU_MS\Thesis\Implementation\results

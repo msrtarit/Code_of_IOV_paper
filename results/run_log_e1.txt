@@ -1,0 +1,92 @@
+Config: {"epochs": 40, "batch_size": 256, "lr": 0.001, "weight_decay": 0.0001, "d_model": 32, "n_heads": 4, "n_layers": 2, "dropout": 0.1, "grl_max_lambda": 1.0, "grl_dom_weight": 0.3, "repeats": 5, "raw_repeats": 3, "raw_subsample": 20000, "car_rows_per_file": 200000, "xai_n_explain": 80, "xai_nsamples": 300, "k_top": 3}
+Python 3.14.7 | torch 2.15.0+cpu | CPU: AMD64 Family 25 Model 80 Stepping 0, AuthenticAMD
+
+=== E0 Dataset audit ===
+    Dataset          Class  Raw_Frames  Unique_Signatures  Unique_CAN_IDs  Reduction_Pct
+ CICIoV2024         BENIGN     1223737               3547              72      99.710150
+ CICIoV2024            DoS       74663                 21               1      99.971874
+ CICIoV2024            GAS        9991                  2               1      99.979982
+ CICIoV2024            RPM       54900                 10               2      99.981785
+ CICIoV2024          SPEED       24951                  5               2      99.979961
+ CICIoV2024 STEERING_WHEEL       19977                  3               1      99.984983
+Car-Hacking         BENIGN      632833              53373              31      91.566021
+Car-Hacking            DoS       48687                  1               1      99.997946
+Car-Hacking            RPM       37008                  1               1      99.997298
+Car-Hacking           Gear       36905                  1               1      99.997290
+Car-Hacking          Fuzzy       29328              29328            2048       0.000000
+ CICIoV2024          Total     1408219               3588              77      99.745210
+Car-Hacking          Total      784761              82704            2048      89.461250
+CICIoV2024 signatures carrying >1 label: 0
+         Class Attack_CAN_IDs  Benign_Frames_With_Same_IDs
+           DoS            291                            0
+           GAS            513                            0
+           RPM        476 513                            0
+         SPEED        344 513                            0
+STEERING_WHEEL            128                            0
+CICIoV2024 raw data hash: f4bd8636fdbaf85d
+
+=== E1 Evaluation-protocol study (identical settings) ===
+  [P1 random-frame] repeat 0 Signature-Lookup MacroF1=1.0000 AttackF1=1.0000 AttackRecall=1.0000 FPR=0.00000
+  [P1 random-frame] repeat 0 ID-Lookup       MacroF1=0.7962 AttackF1=1.0000 AttackRecall=1.0000 FPR=0.00000
+  [P1 random-frame] repeat 0 RandomForest    MacroF1=1.0000 AttackF1=1.0000 AttackRecall=1.0000 FPR=0.00000
+  [P1 random-frame] repeat 0 XGBoost         MacroF1=1.0000 AttackF1=1.0000 AttackRecall=1.0000 FPR=0.00000
+  [P1 random-frame] repeat 0 BSAN            MacroF1=1.0000 AttackF1=1.0000 AttackRecall=1.0000 FPR=0.00000
+  [P1 random-frame] repeat 1 Signature-Lookup MacroF1=1.0000 AttackF1=1.0000 AttackRecall=1.0000 FPR=0.00000
+  [P1 random-frame] repeat 1 ID-Lookup       MacroF1=0.7962 AttackF1=1.0000 AttackRecall=1.0000 FPR=0.00000
+  [P1 random-frame] repeat 1 RandomForest    MacroF1=1.0000 AttackF1=1.0000 AttackRecall=1.0000 FPR=0.00000
+  [P1 random-frame] repeat 1 XGBoost         MacroF1=0.9995 AttackF1=0.9996 AttackRecall=1.0000 FPR=0.00012
+  [P1 random-frame] repeat 1 BSAN            MacroF1=1.0000 AttackF1=1.0000 AttackRecall=1.0000 FPR=0.00000
+  [P1 random-frame] repeat 2 Signature-Lookup MacroF1=1.0000 AttackF1=1.0000 AttackRecall=1.0000 FPR=0.00000
+  [P1 random-frame] repeat 2 ID-Lookup       MacroF1=0.7962 AttackF1=1.0000 AttackRecall=1.0000 FPR=0.00000
+  [P1 random-frame] repeat 2 RandomForest    MacroF1=1.0000 AttackF1=1.0000 AttackRecall=1.0000 FPR=0.00000
+  [P1 random-frame] repeat 2 XGBoost         MacroF1=1.0000 AttackF1=1.0000 AttackRecall=1.0000 FPR=0.00000
+  [P1 random-frame] repeat 2 BSAN            MacroF1=1.0000 AttackF1=1.0000 AttackRecall=1.0000 FPR=0.00000
+  [P2 grouped] repeat 0 Signature-Lookup MacroF1=0.1550 AttackF1=0.0000 AttackRecall=0.0000 FPR=0.00000
+  [P2 grouped] repeat 0 ID-Lookup       MacroF1=0.7785 AttackF1=1.0000 AttackRecall=1.0000 FPR=0.00000
+  [P2 grouped] repeat 0 RandomForest    MacroF1=0.7363 AttackF1=0.9088 AttackRecall=0.8328 FPR=0.00000
+  [P2 grouped] repeat 0 XGBoost         MacroF1=0.8255 AttackF1=0.8988 AttackRecall=0.8561 FPR=0.00736
+  [P2 grouped] repeat 0 BSAN            MacroF1=0.8842 AttackF1=0.8322 AttackRecall=0.8870 FPR=0.03688
+  [P2 grouped] repeat 1 Signature-Lookup MacroF1=0.1550 AttackF1=0.0000 AttackRecall=0.0000 FPR=0.00000
+  [P2 grouped] repeat 1 ID-Lookup       MacroF1=0.7785 AttackF1=1.0000 AttackRecall=1.0000 FPR=0.00000
+  [P2 grouped] repeat 1 RandomForest    MacroF1=0.7363 AttackF1=0.9088 AttackRecall=0.8328 FPR=0.00000
+  [P2 grouped] repeat 1 XGBoost         MacroF1=0.7881 AttackF1=0.7964 AttackRecall=0.8561 FPR=0.04430
+  [P2 grouped] repeat 1 BSAN            MacroF1=0.7977 AttackF1=0.7303 AttackRecall=0.8397 FPR=0.06933
+  [P2 grouped] repeat 2 Signature-Lookup MacroF1=0.1550 AttackF1=0.0000 AttackRecall=0.0000 FPR=0.00000
+  [P2 grouped] repeat 2 ID-Lookup       MacroF1=0.7785 AttackF1=1.0000 AttackRecall=1.0000 FPR=0.00000
+  [P2 grouped] repeat 2 RandomForest    MacroF1=0.7036 AttackF1=0.9088 AttackRecall=0.8328 FPR=0.00000
+  [P2 grouped] repeat 2 XGBoost         MacroF1=0.7880 AttackF1=0.7962 AttackRecall=0.8561 FPR=0.04436
+  [P2 grouped] repeat 2 BSAN            MacroF1=0.9419 AttackF1=0.9554 AttackRecall=0.9156 FPR=0.00017
+  [P3 dedup] repeat 0 Signature-Lookup MacroF1=0.1657 AttackF1=0.0000 AttackRecall=0.0000 FPR=0.00000
+  [P3 dedup] repeat 0 ID-Lookup       MacroF1=0.7534 AttackF1=1.0000 AttackRecall=1.0000 FPR=0.00000
+  [P3 dedup] repeat 0 RandomForest    MacroF1=0.6475 AttackF1=0.9367 AttackRecall=0.9024 FPR=0.00028
+  [P3 dedup] repeat 0 XGBoost         MacroF1=0.7598 AttackF1=0.9639 AttackRecall=0.9756 FPR=0.00056
+  [P3 dedup] repeat 0 BSAN            MacroF1=0.5448 AttackF1=0.8235 AttackRecall=0.8537 FPR=0.00254
+  [P3 dedup] repeat 1 Signature-Lookup MacroF1=0.1657 AttackF1=0.0000 AttackRecall=0.0000 FPR=0.00000
+  [P3 dedup] repeat 1 ID-Lookup       MacroF1=0.7931 AttackF1=1.0000 AttackRecall=1.0000 FPR=0.00000
+  [P3 dedup] repeat 1 RandomForest    MacroF1=0.6508 AttackF1=0.9500 AttackRecall=0.9268 FPR=0.00028
+  [P3 dedup] repeat 1 XGBoost         MacroF1=0.7438 AttackF1=0.9535 AttackRecall=1.0000 FPR=0.00113
+  [P3 dedup] repeat 1 BSAN            MacroF1=0.5611 AttackF1=0.8706 AttackRecall=0.9024 FPR=0.00197
+  [P3 dedup] repeat 2 Signature-Lookup MacroF1=0.1657 AttackF1=0.0000 AttackRecall=0.0000 FPR=0.00000
+  [P3 dedup] repeat 2 ID-Lookup       MacroF1=0.7931 AttackF1=1.0000 AttackRecall=1.0000 FPR=0.00000
+  [P3 dedup] repeat 2 RandomForest    MacroF1=0.6648 AttackF1=0.9383 AttackRecall=0.9268 FPR=0.00056
+  [P3 dedup] repeat 2 XGBoost         MacroF1=0.7909 AttackF1=0.9383 AttackRecall=0.9268 FPR=0.00056
+  [P3 dedup] repeat 2 BSAN            MacroF1=0.5937 AttackF1=0.8172 AttackRecall=0.9268 FPR=0.00395
+                        Protocol            Model  Macro_F1_Mean  Macro_F1_Std  Attack_F1_Mean  Attack_F1_Std  Attack_Recall_Mean  Attack_Recall_Std  Benign_FPR_Mean  Benign_FPR_Std
+     P1 Random frame split (raw) Signature-Lookup       1.000000      0.000000        1.000000       0.000000            1.000000           0.000000         0.000000        0.000000
+     P1 Random frame split (raw)        ID-Lookup       0.796222      0.000000        1.000000       0.000000            1.000000           0.000000         0.000000        0.000000
+     P1 Random frame split (raw)     RandomForest       1.000000      0.000000        1.000000       0.000000            1.000000           0.000000         0.000000        0.000000
+     P1 Random frame split (raw)          XGBoost       0.999840      0.000277        0.999873       0.000220            1.000000           0.000000         0.000038        0.000066
+     P1 Random frame split (raw)             BSAN       1.000000      0.000000        1.000000       0.000000            1.000000           0.000000         0.000000        0.000000
+P2 Signature-grouped split (raw) Signature-Lookup       0.154985      0.000000        0.000000       0.000000            0.000000           0.000000         0.000000        0.000000
+P2 Signature-grouped split (raw)        ID-Lookup       0.778451      0.000000        1.000000       0.000000            1.000000           0.000000         0.000000        0.000000
+P2 Signature-grouped split (raw)     RandomForest       0.725421      0.018929        0.908788       0.000000            0.832824           0.000000         0.000000        0.000000
+P2 Signature-grouped split (raw)          XGBoost       0.800530      0.021615        0.830478       0.059184            0.856107           0.000000         0.032010        0.021343
+P2 Signature-grouped split (raw)             BSAN       0.874611      0.072588        0.839305       0.112720            0.880789           0.038359         0.035462        0.034602
+        P3 Deduplicated CV (CAD) Signature-Lookup       0.165709      0.000000        0.000000       0.000000            0.000000           0.000000         0.000000        0.000000
+        P3 Deduplicated CV (CAD)        ID-Lookup       0.779854      0.022900        1.000000       0.000000            1.000000           0.000000         0.000000        0.000000
+        P3 Deduplicated CV (CAD)     RandomForest       0.654345      0.009170        0.941660       0.007265            0.918699           0.014082         0.000376        0.000163
+        P3 Deduplicated CV (CAD)          XGBoost       0.764849      0.023934        0.951872       0.012868            0.967480           0.037257         0.000752        0.000326
+        P3 Deduplicated CV (CAD)             BSAN       0.566542      0.024877        0.837107       0.029167            0.894309           0.037257         0.002819        0.001017
+P1: share of test frames whose exact signature occurs in training = 0.9963
+
+Stage e1 runtime: 52.8 min

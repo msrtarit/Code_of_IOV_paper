@@ -1,0 +1,3 @@
+Model,X_cs_K3,Source_Top3,Target_Top3
+Standard Attention,0.0,"Entropy, NumZeros, Gradient","D1, D5, D6"
+GRL-BSAN,0.3333,"D7, NumZeros, D6","D7, D1, D5"

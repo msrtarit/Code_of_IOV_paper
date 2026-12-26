@@ -1,0 +1,10 @@
+{
+  "adapt_size": 41352,
+  "eval_size": 41352,
+  "eval_composition": {
+    "BENIGN": 26633,
+    "Fuzzy": 14717,
+    "Gear": 1,
+    "RPM": 1
+  }
+}

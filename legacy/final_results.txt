@@ -1,0 +1,34 @@
+=== RESEARCH VALIDATION: BEYOND THE ACCURACY TRAP ===
+Dataset Stats:
+- Kia (Target): 34936 rows, 16602 unique attack sigs
+- Ford (Source): 332 rows, 17 unique attack sigs
+
+Evaluating Model: Accuracy Trap Strategy (CAN ID enabled)
+              precision    recall  f1-score   support
+
+           0     0.8452    0.4116    0.5536     14667
+           1     0.5852    0.9167    0.7144     13282
+
+    accuracy                         0.6517     27949
+   macro avg     0.7152    0.6642    0.6340     27949
+weighted avg     0.7216    0.6517    0.6300     27949
+
+
+Evaluating Model: Robust Strategy (Behavioral ONLY)
+              precision    recall  f1-score   support
+
+           0     0.7597    0.3102    0.4405     14667
+           1     0.5393    0.8917    0.6721     13282
+
+    accuracy                         0.5865     27949
+   macro avg     0.6495    0.6009    0.5563     27949
+weighted avg     0.6549    0.5865    0.5505     27949
+
+
+============================================================
+RESEARCH CONCLUSION
+Strategy A F1 (The Trap): 0.6340
+Strategy B F1 (Robust):   0.5563
+
+Conclusion: The behavioral features successfully capture cross-vehicle attack signals.
+============================================================

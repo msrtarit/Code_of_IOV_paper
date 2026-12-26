@@ -1,0 +1,7 @@
+Class,Attack_CAN_IDs,Attack_IDs_Seen_In_Benign,Benign_Frames_With_Same_IDs,Attack_Signatures_Also_Benign
+Fuzzing,592 IDs,39,1116340,5
+CorrelatedSignal,0x6e0,1,64081,1
+MaxSpeedometer,0xd0,1,44378,1
+ReverseLightOn,0xd0,1,44378,1
+ReverseLightOff,0xd0,1,44378,91
+MaxCoolantTemp,0x4e7,1,6916,0

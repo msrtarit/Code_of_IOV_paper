@@ -1,0 +1,14 @@
+# Environments
+.venv/
+.venv_run/
+__pycache__/
+# Datasets are not redistributed (see README)
+dataset/
+dataset.zip
+*_time_aware.csv
+multi_dataset_sampled_*.csv
+# Exploratory notebooks and plots from the earlier, leaky pipeline
+*.ipynb
+/*.png
+# Console captures (copies are in results/run_log_*.txt)
+stdout_*.txt

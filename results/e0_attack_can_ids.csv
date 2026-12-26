@@ -1,0 +1,6 @@
+Class,Attack_CAN_IDs,Benign_Frames_With_Same_IDs
+DoS,291,0
+GAS,513,0
+RPM,476 513,0
+SPEED,344 513,0
+STEERING_WHEEL,128,0

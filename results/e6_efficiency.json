@@ -1,0 +1,9 @@
+{
+  "Inference_Parameters": 19270,
+  "FP32_Size_KB": 75.2734375,
+  "Single_Frame_Latency_ms_median": 0.7690499996897415,
+  "Single_Frame_Latency_ms_p99": 1.351648999916506,
+  "Batched_Throughput_frames_per_s": 20039.080120151935,
+  "Threads": 1,
+  "CPU": "AMD64 Family 25 Model 80 Stepping 0, AuthenticAMD"
+}
