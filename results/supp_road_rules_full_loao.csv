@@ -1,0 +1,101 @@
+Training,Held_Out,Rule,Recall_Unseen_Attack,Benign_FPR
+capped,Fuzzing,BV k=1,0.0018957345971563982,0.037083333333333336
+capped,Fuzzing,BV k=2,0.0018957345971563982,0.035416666666666666
+capped,Fuzzing,BV k=3,0.0,0.026
+capped,Fuzzing,BV k=4,0.0,0.014833333333333334
+capped,Fuzzing,BV k=5,0.0,0.005583333333333333
+capped,Fuzzing,BV k=6,0.0,0.0021666666666666666
+capped,Fuzzing,BV k=7,0.0,0.0008333333333333334
+capped,Fuzzing,BV k=8,0.0,0.0
+capped,Fuzzing,BV strict majority,0.0009478672985781991,0.021166666666666667
+capped,Fuzzing,Benign-Range,1.0,0.03675
+capped,CorrelatedSignal,BV k=1,0.6246666666666667,0.029166666666666667
+capped,CorrelatedSignal,BV k=2,0.22333333333333333,0.02825
+capped,CorrelatedSignal,BV k=3,0.0,0.026
+capped,CorrelatedSignal,BV k=4,0.0,0.01475
+capped,CorrelatedSignal,BV k=5,0.0,0.005583333333333333
+capped,CorrelatedSignal,BV k=6,0.0,0.00225
+capped,CorrelatedSignal,BV k=7,0.0,0.0009166666666666666
+capped,CorrelatedSignal,BV k=8,0.0,0.0
+capped,CorrelatedSignal,BV strict majority,0.0,0.021
+capped,CorrelatedSignal,Benign-Range,1.0,0.03675
+capped,MaxSpeedometer,BV k=1,1.0,0.03816666666666667
+capped,MaxSpeedometer,BV k=2,1.0,0.035416666666666666
+capped,MaxSpeedometer,BV k=3,0.9933333333333333,0.027333333333333334
+capped,MaxSpeedometer,BV k=4,0.6286666666666667,0.017333333333333333
+capped,MaxSpeedometer,BV k=5,0.23333333333333334,0.007583333333333333
+capped,MaxSpeedometer,BV k=6,0.024,0.0030833333333333333
+capped,MaxSpeedometer,BV k=7,0.0,0.0008333333333333334
+capped,MaxSpeedometer,BV k=8,0.0,0.0
+capped,MaxSpeedometer,BV strict majority,0.9846666666666667,0.018916666666666665
+capped,MaxSpeedometer,Benign-Range,1.0,0.03675
+capped,ReverseLightOn,BV k=1,1.0,0.03816666666666667
+capped,ReverseLightOn,BV k=2,1.0,0.035416666666666666
+capped,ReverseLightOn,BV k=3,0.976,0.026916666666666665
+capped,ReverseLightOn,BV k=4,0.808,0.017
+capped,ReverseLightOn,BV k=5,0.6106666666666667,0.00875
+capped,ReverseLightOn,BV k=6,0.32,0.005
+capped,ReverseLightOn,BV k=7,0.0,0.0023333333333333335
+capped,ReverseLightOn,BV k=8,0.0,0.00016666666666666666
+capped,ReverseLightOn,BV strict majority,0.876,0.019083333333333334
+capped,ReverseLightOn,Benign-Range,0.006666666666666667,0.03675
+capped,ReverseLightOff,BV k=1,1.0,0.03816666666666667
+capped,ReverseLightOff,BV k=2,1.0,0.035416666666666666
+capped,ReverseLightOff,BV k=3,1.0,0.027083333333333334
+capped,ReverseLightOff,BV k=4,0.9846666666666667,0.021666666666666667
+capped,ReverseLightOff,BV k=5,0.5313333333333333,0.013166666666666667
+capped,ReverseLightOff,BV k=6,0.23066666666666666,0.00625
+capped,ReverseLightOff,BV k=7,0.0,0.00175
+capped,ReverseLightOff,BV k=8,0.0,0.0
+capped,ReverseLightOff,BV strict majority,0.9966666666666667,0.02225
+capped,ReverseLightOff,Benign-Range,0.0,0.03675
+full,Fuzzing,BV k=1,0.0018957345971563982,0.009416666666666667
+full,Fuzzing,BV k=2,0.0009478672985781991,0.0014166666666666668
+full,Fuzzing,BV k=3,0.0,0.00016666666666666666
+full,Fuzzing,BV k=4,0.0,0.0
+full,Fuzzing,BV k=5,0.0,0.0
+full,Fuzzing,BV k=6,0.0,0.0
+full,Fuzzing,BV k=7,0.0,0.0
+full,Fuzzing,BV k=8,0.0,0.0
+full,Fuzzing,BV strict majority,0.0,0.0
+full,Fuzzing,Benign-Range,0.9933649289099526,0.013333333333333334
+full,CorrelatedSignal,BV k=1,0.0,0.009166666666666667
+full,CorrelatedSignal,BV k=2,0.0,0.0014166666666666668
+full,CorrelatedSignal,BV k=3,0.0,0.00016666666666666666
+full,CorrelatedSignal,BV k=4,0.0,0.0
+full,CorrelatedSignal,BV k=5,0.0,0.0
+full,CorrelatedSignal,BV k=6,0.0,0.0
+full,CorrelatedSignal,BV k=7,0.0,0.0
+full,CorrelatedSignal,BV k=8,0.0,0.0
+full,CorrelatedSignal,BV strict majority,0.0,0.0
+full,CorrelatedSignal,Benign-Range,0.0,0.013333333333333334
+full,MaxSpeedometer,BV k=1,0.3406666666666667,0.00475
+full,MaxSpeedometer,BV k=2,0.022,0.001
+full,MaxSpeedometer,BV k=3,0.0,0.0
+full,MaxSpeedometer,BV k=4,0.0,0.0
+full,MaxSpeedometer,BV k=5,0.0,0.0
+full,MaxSpeedometer,BV k=6,0.0,0.0
+full,MaxSpeedometer,BV k=7,0.0,0.0
+full,MaxSpeedometer,BV k=8,0.0,0.0
+full,MaxSpeedometer,BV strict majority,0.0,0.0
+full,MaxSpeedometer,Benign-Range,0.19,0.013333333333333334
+full,ReverseLightOn,BV k=1,0.31533333333333335,0.007416666666666667
+full,ReverseLightOn,BV k=2,0.02,0.0005833333333333334
+full,ReverseLightOn,BV k=3,0.0,0.00025
+full,ReverseLightOn,BV k=4,0.0,0.0
+full,ReverseLightOn,BV k=5,0.0,0.0
+full,ReverseLightOn,BV k=6,0.0,0.0
+full,ReverseLightOn,BV k=7,0.0,0.0
+full,ReverseLightOn,BV k=8,0.0,0.0
+full,ReverseLightOn,BV strict majority,0.0,0.0
+full,ReverseLightOn,Benign-Range,0.0,0.013333333333333334
+full,ReverseLightOff,BV k=1,0.09933333333333333,0.008916666666666666
+full,ReverseLightOff,BV k=2,0.006,0.00125
+full,ReverseLightOff,BV k=3,0.0,0.00016666666666666666
+full,ReverseLightOff,BV k=4,0.0,0.0
+full,ReverseLightOff,BV k=5,0.0,0.0
+full,ReverseLightOff,BV k=6,0.0,0.0
+full,ReverseLightOff,BV k=7,0.0,0.0
+full,ReverseLightOff,BV k=8,0.0,0.0
+full,ReverseLightOff,BV strict majority,0.0,0.0
+full,ReverseLightOff,Benign-Range,0.0,0.013333333333333334

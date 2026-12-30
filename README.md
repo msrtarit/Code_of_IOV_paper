@@ -14,6 +14,9 @@ python road_supplement.py                 # ROAD: P4 overlap, byte-value / benig
                                           #   natural prevalence, leave-one-attack-out
 python cic_supplement.py                  # CICIoV2024: fold-level macro-F1 tests with Holm correction,
                                           #   fixed-injection diagnostic for the transfer test
+python road_rules_full.py                 # ROAD: byte-value rule variants (vote threshold, strict majority),
+                                          #   rules trained on all frames, label check (30 s)
+python cic_holm_table.py                  # Holm-adjusted p-values for the E2 significance table
 ```
 
 Install the pinned environment first: `pip install -r requirements.txt` (Python 3.14 was used).
@@ -46,6 +49,8 @@ The run log prints a SHA-256 prefix of the loaded CICIoV2024 frames so a reader 
 | `supp_road_p4_overlap.csv`, `supp_road_p4_capped*.csv`, `supp_road_p4_natural*.csv` | ROAD P4: test frames seen in training, recall on seen/novel signatures, scores at natural prevalence |
 | `supp_road_loao*.csv` | ROAD leave-one-attack-out within P4 |
 | `supp_cic_fold_scores.csv`, `supp_cic_significance_holm.csv` | E2 re-run with fold-level macro-F1; Holm-adjusted tests against ID-Lookup and BSAN |
+| `supp_road_rules_full_*.csv`, `supp_road_label_check.csv` | ROAD rule variants and rules trained on all frames; label-rule check |
+| `e2_significance_holm.csv` | E2 significance tests with Holm-adjusted p-values |
 | `supp_cic_fixed_injections.csv` | Which fixed Car-Hacking injection the Ford-trained BSAN flags |
 | `figures/*.png` | All figures used in the thesis |
 

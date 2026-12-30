@@ -1,0 +1,14 @@
+Capture,Target_ID_Frames_In_Interval,Labelled_Benign
+correlated_signal_attack_1_masquerade,2086,0
+correlated_signal_attack_2_masquerade,2139,0
+correlated_signal_attack_3_masquerade,1263,0
+max_engine_coolant_temp_attack_masquerade,43,0
+max_speedometer_attack_1_masquerade,2443,0
+max_speedometer_attack_2_masquerade,3139,0
+max_speedometer_attack_3_masquerade,6107,0
+reverse_light_off_attack_1_masquerade,672,0
+reverse_light_off_attack_2_masquerade,2370,0
+reverse_light_off_attack_3_masquerade,2434,0
+reverse_light_on_attack_1_masquerade,1992,0
+reverse_light_on_attack_2_masquerade,3690,0
+reverse_light_on_attack_3_masquerade,2350,0

@@ -478,8 +478,8 @@ def corrected_ttest(a, b, n_train, n_test):
     d = np.asarray(a) - np.asarray(b)
     k = len(d)
     var = d.var(ddof=1)
-    if var == 0:
-        return 0.0, 1.0
+    if var == 0:  # identical difference in every fold: no variance, decide on the mean alone
+        return (0.0, 1.0) if d.mean() == 0 else (math.copysign(math.inf, d.mean()), 0.0)
     t = d.mean() / math.sqrt((1.0 / k + n_test / n_train) * var)
     p = 2 * stats.t.sf(abs(t), df=k - 1)
     return t, p

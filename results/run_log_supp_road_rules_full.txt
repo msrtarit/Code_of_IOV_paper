@@ -1,0 +1,137 @@
+                                  Capture  Target_ID_Frames_In_Interval  Labelled_Benign
+    correlated_signal_attack_1_masquerade                          2086                0
+    correlated_signal_attack_2_masquerade                          2139                0
+    correlated_signal_attack_3_masquerade                          1263                0
+max_engine_coolant_temp_attack_masquerade                            43                0
+      max_speedometer_attack_1_masquerade                          2443                0
+      max_speedometer_attack_2_masquerade                          3139                0
+      max_speedometer_attack_3_masquerade                          6107                0
+    reverse_light_off_attack_1_masquerade                           672                0
+    reverse_light_off_attack_2_masquerade                          2370                0
+    reverse_light_off_attack_3_masquerade                          2434                0
+     reverse_light_on_attack_1_masquerade                          1992                0
+     reverse_light_on_attack_2_masquerade                          3690                0
+     reverse_light_on_attack_3_masquerade                          2350                0
+Frames 1665289; subsample 19055; folds [np.int64(1), np.int64(2), np.int64(3)]
+  [capped] BV k=1               capped recall 0.966 (seen 1.000, novel 0.948) FPR 0.0380 | natural recall 0.992 FPR 0.0387 prec 0.332 FA 63285
+  [capped] BV k=2               capped recall 0.966 (seen 1.000, novel 0.948) FPR 0.0354 | natural recall 0.992 FPR 0.0359 prec 0.349 FA 58648
+  [capped] BV k=3               capped recall 0.964 (seen 1.000, novel 0.945) FPR 0.0260 | natural recall 0.990 FPR 0.0255 prec 0.430 FA 41602
+  [capped] BV k=4               capped recall 0.868 (seen 0.995, novel 0.800) FPR 0.0151 | natural recall 0.854 FPR 0.0151 prec 0.523 FA 24715
+  [capped] BV k=5               capped recall 0.673 (seen 0.982, novel 0.508) FPR 0.0057 | natural recall 0.587 FPR 0.0065 prec 0.637 FA 10600
+  [capped] BV k=6               capped recall 0.499 (seen 0.973, novel 0.247) FPR 0.0023 | natural recall 0.384 FPR 0.0024 prec 0.753 FA 3999
+  [capped] BV k=7               capped recall 0.369 (seen 0.969, novel 0.050) FPR 0.0009 | natural recall 0.241 FPR 0.0007 prec 0.870 FA 1140
+  [capped] BV k=8               capped recall 0.343 (seen 0.961, novel 0.013) FPR 0.0000 | natural recall 0.212 FPR 0.0000 prec 0.998 FA 11
+  [capped] BV strict majority   capped recall 0.962 (seen 1.000, novel 0.942) FPR 0.0209 | natural recall 0.989 FPR 0.0206 prec 0.482 FA 33708
+  [capped] Benign-Range         capped recall 0.576 (seen 0.943, novel 0.381) FPR 0.0367 | natural recall 0.577 FPR 0.0387 prec 0.224 FA 63299
+  [full] BV k=1               capped recall 0.701 (seen 0.970, novel 0.558) FPR 0.0095 | natural recall 0.725 FPR 0.0096 prec 0.596 FA 15623
+  [full] BV k=2               capped recall 0.431 (seen 0.945, novel 0.158) FPR 0.0014 | natural recall 0.370 FPR 0.0015 prec 0.825 FA 2489
+  [full] BV k=3               capped recall 0.336 (seen 0.943, novel 0.012) FPR 0.0002 | natural recall 0.212 FPR 0.0001 prec 0.969 FA 216
+  [full] BV k=4               capped recall 0.329 (seen 0.943, novel 0.002) FPR 0.0000 | natural recall 0.201 FPR 0.0000 prec 0.998 FA 11
+  [full] BV k=5               capped recall 0.328 (seen 0.943, novel 0.000) FPR 0.0000 | natural recall 0.199 FPR 0.0000 prec 0.998 FA 11
+  [full] BV k=6               capped recall 0.327 (seen 0.942, novel 0.000) FPR 0.0000 | natural recall 0.198 FPR 0.0000 prec 0.998 FA 11
+  [full] BV k=7               capped recall 0.114 (seen 0.327, novel 0.000) FPR 0.0000 | natural recall 0.025 FPR 0.0000 prec 0.994 FA 5
+  [full] BV k=8               capped recall 0.113 (seen 0.325, novel 0.000) FPR 0.0000 | natural recall 0.025 FPR 0.0000 prec 0.994 FA 5
+  [full] BV strict majority   capped recall 0.328 (seen 0.943, novel 0.000) FPR 0.0000 | natural recall 0.199 FPR 0.0000 prec 0.998 FA 11
+  [full] Benign-Range         capped recall 0.189 (seen 0.330, novel 0.114) FPR 0.0133 | natural recall 0.101 FPR 0.0136 prec 0.127 FA 22165
+  [capped] held-out Fuzzing          BV k=1               recall 0.002 FPR 0.0371
+  [capped] held-out Fuzzing          BV k=2               recall 0.002 FPR 0.0354
+  [capped] held-out Fuzzing          BV k=3               recall 0.000 FPR 0.0260
+  [capped] held-out Fuzzing          BV k=4               recall 0.000 FPR 0.0148
+  [capped] held-out Fuzzing          BV k=5               recall 0.000 FPR 0.0056
+  [capped] held-out Fuzzing          BV k=6               recall 0.000 FPR 0.0022
+  [capped] held-out Fuzzing          BV k=7               recall 0.000 FPR 0.0008
+  [capped] held-out Fuzzing          BV k=8               recall 0.000 FPR 0.0000
+  [capped] held-out Fuzzing          BV strict majority   recall 0.001 FPR 0.0212
+  [capped] held-out Fuzzing          Benign-Range         recall 1.000 FPR 0.0367
+  [capped] held-out CorrelatedSignal BV k=1               recall 0.625 FPR 0.0292
+  [capped] held-out CorrelatedSignal BV k=2               recall 0.223 FPR 0.0283
+  [capped] held-out CorrelatedSignal BV k=3               recall 0.000 FPR 0.0260
+  [capped] held-out CorrelatedSignal BV k=4               recall 0.000 FPR 0.0147
+  [capped] held-out CorrelatedSignal BV k=5               recall 0.000 FPR 0.0056
+  [capped] held-out CorrelatedSignal BV k=6               recall 0.000 FPR 0.0022
+  [capped] held-out CorrelatedSignal BV k=7               recall 0.000 FPR 0.0009
+  [capped] held-out CorrelatedSignal BV k=8               recall 0.000 FPR 0.0000
+  [capped] held-out CorrelatedSignal BV strict majority   recall 0.000 FPR 0.0210
+  [capped] held-out CorrelatedSignal Benign-Range         recall 1.000 FPR 0.0367
+  [capped] held-out MaxSpeedometer   BV k=1               recall 1.000 FPR 0.0382
+  [capped] held-out MaxSpeedometer   BV k=2               recall 1.000 FPR 0.0354
+  [capped] held-out MaxSpeedometer   BV k=3               recall 0.993 FPR 0.0273
+  [capped] held-out MaxSpeedometer   BV k=4               recall 0.629 FPR 0.0173
+  [capped] held-out MaxSpeedometer   BV k=5               recall 0.233 FPR 0.0076
+  [capped] held-out MaxSpeedometer   BV k=6               recall 0.024 FPR 0.0031
+  [capped] held-out MaxSpeedometer   BV k=7               recall 0.000 FPR 0.0008
+  [capped] held-out MaxSpeedometer   BV k=8               recall 0.000 FPR 0.0000
+  [capped] held-out MaxSpeedometer   BV strict majority   recall 0.985 FPR 0.0189
+  [capped] held-out MaxSpeedometer   Benign-Range         recall 1.000 FPR 0.0367
+  [capped] held-out ReverseLightOn   BV k=1               recall 1.000 FPR 0.0382
+  [capped] held-out ReverseLightOn   BV k=2               recall 1.000 FPR 0.0354
+  [capped] held-out ReverseLightOn   BV k=3               recall 0.976 FPR 0.0269
+  [capped] held-out ReverseLightOn   BV k=4               recall 0.808 FPR 0.0170
+  [capped] held-out ReverseLightOn   BV k=5               recall 0.611 FPR 0.0088
+  [capped] held-out ReverseLightOn   BV k=6               recall 0.320 FPR 0.0050
+  [capped] held-out ReverseLightOn   BV k=7               recall 0.000 FPR 0.0023
+  [capped] held-out ReverseLightOn   BV k=8               recall 0.000 FPR 0.0002
+  [capped] held-out ReverseLightOn   BV strict majority   recall 0.876 FPR 0.0191
+  [capped] held-out ReverseLightOn   Benign-Range         recall 0.007 FPR 0.0367
+  [capped] held-out ReverseLightOff  BV k=1               recall 1.000 FPR 0.0382
+  [capped] held-out ReverseLightOff  BV k=2               recall 1.000 FPR 0.0354
+  [capped] held-out ReverseLightOff  BV k=3               recall 1.000 FPR 0.0271
+  [capped] held-out ReverseLightOff  BV k=4               recall 0.985 FPR 0.0217
+  [capped] held-out ReverseLightOff  BV k=5               recall 0.531 FPR 0.0132
+  [capped] held-out ReverseLightOff  BV k=6               recall 0.231 FPR 0.0063
+  [capped] held-out ReverseLightOff  BV k=7               recall 0.000 FPR 0.0018
+  [capped] held-out ReverseLightOff  BV k=8               recall 0.000 FPR 0.0000
+  [capped] held-out ReverseLightOff  BV strict majority   recall 0.997 FPR 0.0222
+  [capped] held-out ReverseLightOff  Benign-Range         recall 0.000 FPR 0.0367
+  [full] held-out Fuzzing          BV k=1               recall 0.002 FPR 0.0094
+  [full] held-out Fuzzing          BV k=2               recall 0.001 FPR 0.0014
+  [full] held-out Fuzzing          BV k=3               recall 0.000 FPR 0.0002
+  [full] held-out Fuzzing          BV k=4               recall 0.000 FPR 0.0000
+  [full] held-out Fuzzing          BV k=5               recall 0.000 FPR 0.0000
+  [full] held-out Fuzzing          BV k=6               recall 0.000 FPR 0.0000
+  [full] held-out Fuzzing          BV k=7               recall 0.000 FPR 0.0000
+  [full] held-out Fuzzing          BV k=8               recall 0.000 FPR 0.0000
+  [full] held-out Fuzzing          BV strict majority   recall 0.000 FPR 0.0000
+  [full] held-out Fuzzing          Benign-Range         recall 0.993 FPR 0.0133
+  [full] held-out CorrelatedSignal BV k=1               recall 0.000 FPR 0.0092
+  [full] held-out CorrelatedSignal BV k=2               recall 0.000 FPR 0.0014
+  [full] held-out CorrelatedSignal BV k=3               recall 0.000 FPR 0.0002
+  [full] held-out CorrelatedSignal BV k=4               recall 0.000 FPR 0.0000
+  [full] held-out CorrelatedSignal BV k=5               recall 0.000 FPR 0.0000
+  [full] held-out CorrelatedSignal BV k=6               recall 0.000 FPR 0.0000
+  [full] held-out CorrelatedSignal BV k=7               recall 0.000 FPR 0.0000
+  [full] held-out CorrelatedSignal BV k=8               recall 0.000 FPR 0.0000
+  [full] held-out CorrelatedSignal BV strict majority   recall 0.000 FPR 0.0000
+  [full] held-out CorrelatedSignal Benign-Range         recall 0.000 FPR 0.0133
+  [full] held-out MaxSpeedometer   BV k=1               recall 0.341 FPR 0.0047
+  [full] held-out MaxSpeedometer   BV k=2               recall 0.022 FPR 0.0010
+  [full] held-out MaxSpeedometer   BV k=3               recall 0.000 FPR 0.0000
+  [full] held-out MaxSpeedometer   BV k=4               recall 0.000 FPR 0.0000
+  [full] held-out MaxSpeedometer   BV k=5               recall 0.000 FPR 0.0000
+  [full] held-out MaxSpeedometer   BV k=6               recall 0.000 FPR 0.0000
+  [full] held-out MaxSpeedometer   BV k=7               recall 0.000 FPR 0.0000
+  [full] held-out MaxSpeedometer   BV k=8               recall 0.000 FPR 0.0000
+  [full] held-out MaxSpeedometer   BV strict majority   recall 0.000 FPR 0.0000
+  [full] held-out MaxSpeedometer   Benign-Range         recall 0.190 FPR 0.0133
+  [full] held-out ReverseLightOn   BV k=1               recall 0.315 FPR 0.0074
+  [full] held-out ReverseLightOn   BV k=2               recall 0.020 FPR 0.0006
+  [full] held-out ReverseLightOn   BV k=3               recall 0.000 FPR 0.0003
+  [full] held-out ReverseLightOn   BV k=4               recall 0.000 FPR 0.0000
+  [full] held-out ReverseLightOn   BV k=5               recall 0.000 FPR 0.0000
+  [full] held-out ReverseLightOn   BV k=6               recall 0.000 FPR 0.0000
+  [full] held-out ReverseLightOn   BV k=7               recall 0.000 FPR 0.0000
+  [full] held-out ReverseLightOn   BV k=8               recall 0.000 FPR 0.0000
+  [full] held-out ReverseLightOn   BV strict majority   recall 0.000 FPR 0.0000
+  [full] held-out ReverseLightOn   Benign-Range         recall 0.000 FPR 0.0133
+  [full] held-out ReverseLightOff  BV k=1               recall 0.099 FPR 0.0089
+  [full] held-out ReverseLightOff  BV k=2               recall 0.006 FPR 0.0013
+  [full] held-out ReverseLightOff  BV k=3               recall 0.000 FPR 0.0002
+  [full] held-out ReverseLightOff  BV k=4               recall 0.000 FPR 0.0000
+  [full] held-out ReverseLightOff  BV k=5               recall 0.000 FPR 0.0000
+  [full] held-out ReverseLightOff  BV k=6               recall 0.000 FPR 0.0000
+  [full] held-out ReverseLightOff  BV k=7               recall 0.000 FPR 0.0000
+  [full] held-out ReverseLightOff  BV k=8               recall 0.000 FPR 0.0000
+  [full] held-out ReverseLightOff  BV strict majority   recall 0.000 FPR 0.0000
+  [full] held-out ReverseLightOff  Benign-Range         recall 0.000 FPR 0.0133
+
+Runtime 0.5 min
