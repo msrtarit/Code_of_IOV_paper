@@ -1,0 +1,131 @@
+Frames 1665289; attack prevalence 0.0191; traffic 0.193 h over 16 captures; subsample 19055
+
+=== T1 P4 overlap, novel-signature recall and natural prevalence ===
+                  Test_Attack_Frames  Seen_In_Training  Seen_Share
+Class                                                             
+Fuzzing                         1055               813    0.770616
+CorrelatedSignal                1500              1500    1.000000
+MaxSpeedometer                  1500                 0    0.000000
+ReverseLightOn                  1500                 0    0.000000
+ReverseLightOff                 1500               139    0.092667
+All attacks                     7055              2452    0.347555
+  Signature-Lookup       seed 300: capped recall 0.347 (seen 0.999, novel 0.000) FPR 0.0002 | natural precision 0.991 FPR 0.0000 FA/h 336
+  ID-Lookup              seed 300: capped recall 0.961 (seen 0.987, novel 0.948) FPR 0.0683 | natural precision 0.224 FPR 0.0667 FA/h 563616
+  Byte-Value-Lookup      seed 300: capped recall 0.966 (seen 1.000, novel 0.948) FPR 0.0380 | natural precision 0.332 FPR 0.0387 FA/h 327510
+  Benign-Range           seed 300: capped recall 0.576 (seen 0.943, novel 0.381) FPR 0.0367 | natural precision 0.224 FPR 0.0387 FA/h 327583
+  ID-Lookup (uncapped)   seed 300: capped recall 0.110 (seen 0.317, novel 0.000) FPR 0.0000 | natural precision 0.997 FPR 0.0000 FA/h 10
+  RandomForest           seed 300: capped recall 0.943 (seen 1.000, novel 0.913) FPR 0.0021 | natural precision 0.883 FPR 0.0024 FA/h 20240
+  RandomForest           seed 301: capped recall 0.942 (seen 1.000, novel 0.910) FPR 0.0021 | natural precision 0.886 FPR 0.0023 FA/h 19712
+  RandomForest           seed 302: capped recall 0.945 (seen 1.000, novel 0.916) FPR 0.0021 | natural precision 0.885 FPR 0.0024 FA/h 20033
+  XGBoost                seed 300: capped recall 0.916 (seen 1.000, novel 0.871) FPR 0.0026 | natural precision 0.874 FPR 0.0025 FA/h 21467
+  XGBoost                seed 301: capped recall 0.916 (seen 1.000, novel 0.871) FPR 0.0026 | natural precision 0.874 FPR 0.0025 FA/h 21467
+  XGBoost                seed 302: capped recall 0.916 (seen 1.000, novel 0.871) FPR 0.0026 | natural precision 0.874 FPR 0.0025 FA/h 21467
+  BSAN                   seed 300: capped recall 0.959 (seen 1.000, novel 0.938) FPR 0.0098 | natural precision 0.630 FPR 0.0109 FA/h 92014
+  BSAN                   seed 301: capped recall 0.928 (seen 1.000, novel 0.890) FPR 0.0082 | natural precision 0.675 FPR 0.0086 FA/h 72401
+  BSAN                   seed 302: capped recall 0.901 (seen 1.000, novel 0.849) FPR 0.0060 | natural precision 0.732 FPR 0.0063 FA/h 53118
+
+=== T2 Leave-one-attack-out within P4 ===
+  held-out Fuzzing          Signature-Lookup   seed 300: recall 0.000 FPR 0.0002
+  held-out Fuzzing          ID-Lookup          seed 300: recall 0.002 FPR 0.0681
+  held-out Fuzzing          Byte-Value-Lookup  seed 300: recall 0.002 FPR 0.0371
+  held-out Fuzzing          Benign-Range       seed 300: recall 1.000 FPR 0.0367
+  held-out Fuzzing          RandomForest       seed 300: recall 0.000 FPR 0.0021
+  held-out Fuzzing          RandomForest       seed 301: recall 0.000 FPR 0.0021
+  held-out Fuzzing          RandomForest       seed 302: recall 0.000 FPR 0.0021
+  held-out Fuzzing          XGBoost            seed 300: recall 0.011 FPR 0.0029
+  held-out Fuzzing          XGBoost            seed 301: recall 0.011 FPR 0.0029
+  held-out Fuzzing          XGBoost            seed 302: recall 0.011 FPR 0.0029
+  held-out Fuzzing          BSAN               seed 300: recall 0.000 FPR 0.0079
+  held-out Fuzzing          BSAN               seed 301: recall 0.000 FPR 0.0082
+  held-out Fuzzing          BSAN               seed 302: recall 0.000 FPR 0.0089
+  held-out CorrelatedSignal Signature-Lookup   seed 300: recall 0.000 FPR 0.0002
+  held-out CorrelatedSignal ID-Lookup          seed 300: recall 0.000 FPR 0.0283
+  held-out CorrelatedSignal Byte-Value-Lookup  seed 300: recall 0.625 FPR 0.0292
+  held-out CorrelatedSignal Benign-Range       seed 300: recall 1.000 FPR 0.0367
+  held-out CorrelatedSignal RandomForest       seed 300: recall 0.000 FPR 0.0021
+  held-out CorrelatedSignal RandomForest       seed 301: recall 0.000 FPR 0.0019
+  held-out CorrelatedSignal RandomForest       seed 302: recall 0.000 FPR 0.0021
+  held-out CorrelatedSignal XGBoost            seed 300: recall 0.000 FPR 0.0022
+  held-out CorrelatedSignal XGBoost            seed 301: recall 0.000 FPR 0.0022
+  held-out CorrelatedSignal XGBoost            seed 302: recall 0.000 FPR 0.0022
+  held-out CorrelatedSignal BSAN               seed 300: recall 0.000 FPR 0.0060
+  held-out CorrelatedSignal BSAN               seed 301: recall 0.000 FPR 0.0085
+  held-out CorrelatedSignal BSAN               seed 302: recall 0.000 FPR 0.0060
+  held-out MaxSpeedometer   Signature-Lookup   seed 300: recall 0.000 FPR 0.0002
+  held-out MaxSpeedometer   ID-Lookup          seed 300: recall 1.000 FPR 0.0682
+  held-out MaxSpeedometer   Byte-Value-Lookup  seed 300: recall 1.000 FPR 0.0382
+  held-out MaxSpeedometer   Benign-Range       seed 300: recall 1.000 FPR 0.0367
+  held-out MaxSpeedometer   RandomForest       seed 300: recall 0.000 FPR 0.0020
+  held-out MaxSpeedometer   RandomForest       seed 301: recall 0.000 FPR 0.0018
+  held-out MaxSpeedometer   RandomForest       seed 302: recall 0.000 FPR 0.0019
+  held-out MaxSpeedometer   XGBoost            seed 300: recall 0.002 FPR 0.0018
+  held-out MaxSpeedometer   XGBoost            seed 301: recall 0.002 FPR 0.0018
+  held-out MaxSpeedometer   XGBoost            seed 302: recall 0.002 FPR 0.0018
+  held-out MaxSpeedometer   BSAN               seed 300: recall 0.001 FPR 0.0071
+  held-out MaxSpeedometer   BSAN               seed 301: recall 0.000 FPR 0.0099
+  held-out MaxSpeedometer   BSAN               seed 302: recall 0.184 FPR 0.0088
+  held-out ReverseLightOn   Signature-Lookup   seed 300: recall 0.000 FPR 0.0002
+  held-out ReverseLightOn   ID-Lookup          seed 300: recall 1.000 FPR 0.0682
+  held-out ReverseLightOn   Byte-Value-Lookup  seed 300: recall 1.000 FPR 0.0382
+  held-out ReverseLightOn   Benign-Range       seed 300: recall 0.007 FPR 0.0367
+  held-out ReverseLightOn   RandomForest       seed 300: recall 0.000 FPR 0.0013
+  held-out ReverseLightOn   RandomForest       seed 301: recall 0.000 FPR 0.0013
+  held-out ReverseLightOn   RandomForest       seed 302: recall 0.000 FPR 0.0014
+  held-out ReverseLightOn   XGBoost            seed 300: recall 0.000 FPR 0.0017
+  held-out ReverseLightOn   XGBoost            seed 301: recall 0.000 FPR 0.0017
+  held-out ReverseLightOn   XGBoost            seed 302: recall 0.000 FPR 0.0017
+  held-out ReverseLightOn   BSAN               seed 300: recall 0.326 FPR 0.0083
+  held-out ReverseLightOn   BSAN               seed 301: recall 0.323 FPR 0.0090
+  held-out ReverseLightOn   BSAN               seed 302: recall 0.323 FPR 0.0074
+  held-out ReverseLightOff  Signature-Lookup   seed 300: recall 0.000 FPR 0.0000
+  held-out ReverseLightOff  ID-Lookup          seed 300: recall 1.000 FPR 0.0682
+  held-out ReverseLightOff  Byte-Value-Lookup  seed 300: recall 1.000 FPR 0.0382
+  held-out ReverseLightOff  Benign-Range       seed 300: recall 0.000 FPR 0.0367
+  held-out ReverseLightOff  RandomForest       seed 300: recall 0.000 FPR 0.0006
+  held-out ReverseLightOff  RandomForest       seed 301: recall 0.000 FPR 0.0006
+  held-out ReverseLightOff  RandomForest       seed 302: recall 0.000 FPR 0.0006
+  held-out ReverseLightOff  XGBoost            seed 300: recall 0.000 FPR 0.0007
+  held-out ReverseLightOff  XGBoost            seed 301: recall 0.000 FPR 0.0007
+  held-out ReverseLightOff  XGBoost            seed 302: recall 0.000 FPR 0.0007
+  held-out ReverseLightOff  BSAN               seed 300: recall 0.807 FPR 0.0081
+  held-out ReverseLightOff  BSAN               seed 301: recall 0.775 FPR 0.0077
+  held-out ReverseLightOff  BSAN               seed 302: recall 0.772 FPR 0.0071
+                                    Recall_Unseen_Attack_mean  Recall_Unseen_Attack_std  Benign_FPR_mean  Benign_FPR_std
+Held_Out         Model                                                                                                  
+Fuzzing          Signature-Lookup                    0.000000                       NaN         0.000167             NaN
+                 ID-Lookup                           0.001896                       NaN         0.068083             NaN
+                 Byte-Value-Lookup                   0.001896                       NaN         0.037083             NaN
+                 Benign-Range                        1.000000                       NaN         0.036750             NaN
+                 RandomForest                        0.000000                  0.000000         0.002083        0.000000
+                 XGBoost                             0.011374                  0.000000         0.002917        0.000000
+                 BSAN                                0.000000                  0.000000         0.008333        0.000520
+CorrelatedSignal Signature-Lookup                    0.000000                       NaN         0.000167             NaN
+                 ID-Lookup                           0.000000                       NaN         0.028250             NaN
+                 Byte-Value-Lookup                   0.624667                       NaN         0.029167             NaN
+                 Benign-Range                        1.000000                       NaN         0.036750             NaN
+                 RandomForest                        0.000000                  0.000000         0.002028        0.000096
+                 XGBoost                             0.000000                  0.000000         0.002250        0.000000
+                 BSAN                                0.000000                  0.000000         0.006833        0.001443
+MaxSpeedometer   Signature-Lookup                    0.000000                       NaN         0.000167             NaN
+                 ID-Lookup                           1.000000                       NaN         0.068167             NaN
+                 Byte-Value-Lookup                   1.000000                       NaN         0.038167             NaN
+                 Benign-Range                        1.000000                       NaN         0.036750             NaN
+                 RandomForest                        0.000000                  0.000000         0.001917        0.000083
+                 XGBoost                             0.002000                  0.000000         0.001833        0.000000
+                 BSAN                                0.061556                  0.106041         0.008611        0.001430
+ReverseLightOn   Signature-Lookup                    0.000000                       NaN         0.000167             NaN
+                 ID-Lookup                           1.000000                       NaN         0.068167             NaN
+                 Byte-Value-Lookup                   1.000000                       NaN         0.038167             NaN
+                 Benign-Range                        0.006667                       NaN         0.036750             NaN
+                 RandomForest                        0.000000                  0.000000         0.001333        0.000083
+                 XGBoost                             0.000000                  0.000000         0.001667        0.000000
+                 BSAN                                0.324222                  0.001540         0.008222        0.000792
+ReverseLightOff  Signature-Lookup                    0.000000                       NaN         0.000000             NaN
+                 ID-Lookup                           1.000000                       NaN         0.068167             NaN
+                 Byte-Value-Lookup                   1.000000                       NaN         0.038167             NaN
+                 Benign-Range                        0.000000                       NaN         0.036750             NaN
+                 RandomForest                        0.000000                  0.000000         0.000583        0.000000
+                 XGBoost                             0.000000                  0.000000         0.000667        0.000000
+                 BSAN                                0.784889                  0.019509         0.007639        0.000509
+
+Runtime 78.3 min

@@ -1,6 +1,6 @@
 """
 Reproducible evaluation pipeline for CAN-bus intrusion detection on CICIoV2024 (Ford)
-with cross-vehicle transfer to Car-Hacking (Kia Soul).
+with cross-vehicle transfer to Car-Hacking (Hyundai YF Sonata).
 
 Every number reported in the thesis / paper is written by this script to results/.
 Run:  python iov_ids_pipeline.py            (full run, CPU, ~1-2 h)
@@ -15,8 +15,8 @@ Experiments
   E2  Model comparison under P3, repeated stratified 5-fold CV (R seeds), pooled out-of-fold metrics,
       corrected resampled t-test (Nadeau & Bengio, 2003) and Wilcoxon signed-rank on fold scores.
   E3  Ablation under P3: feature groups and cost-sensitive loss.
-  E4  Cross-vehicle transfer Ford -> Kia (unsupervised domain adaptation with a gradient reversal layer),
-      Kia split into a disjoint unlabeled adaptation half and an evaluation half; R seeds.
+  E4  Cross-vehicle transfer Ford -> Hyundai (unsupervised domain adaptation with a gradient reversal layer),
+      Hyundai split into a disjoint unlabeled adaptation half and an evaluation half; R seeds.
   E5  Explainability: KernelSHAP / LIME on the attack score, cross-domain attribution consistency
       (X_cs, top-K overlap) reported against its exact chance level, plus Spearman rank correlation.
   E6  Efficiency: parameter count, FP32 size, single-frame CPU latency and batched throughput.
@@ -606,7 +606,7 @@ def main():
     X_car = frame_features(car_dedup)
     y_car = car_dedup["label_idx"].to_numpy()
 
-    # Kia: disjoint unlabeled adaptation half and labeled evaluation half (labels never used for adaptation)
+    # Hyundai: disjoint unlabeled adaptation half and labeled evaluation half (labels never used for adaptation)
     rng = np.random.default_rng(2024)
     perm = rng.permutation(len(X_car))
     kia_adapt, kia_eval = perm[: len(perm) // 2], perm[len(perm) // 2:]
@@ -720,15 +720,15 @@ def main():
     print(abl.to_string(index=False))
 
     # ------------------------------------------------------------------ E4
-    print("\n=== E4 Cross-vehicle transfer Ford (CICIoV2024) -> Kia (Car-Hacking) ===")
+    print("\n=== E4 Cross-vehicle transfer Ford (CICIoV2024) -> Hyundai (Car-Hacking) ===")
     Xk_a, Xk_e, yk_e = X_car[kia_adapt], X_car[kia_eval], y_car[kia_eval]
     yk_a = y_car[kia_adapt]
     atk_e = car_dedup["attack_type"].to_numpy()[kia_eval]
     atk_all = car_dedup["attack_type"].to_numpy()
     fixed_sig_idx = np.where(np.isin(atk_all, ["DoS", "RPM", "Gear"]))[0]  # one injected signature each
     eval_counts = pd.Series(atk_e).value_counts().to_dict()
-    print("Kia evaluation half composition:", eval_counts)
-    with open(OUT_DIR / "e4_kia_split.json", "w") as f:
+    print("Hyundai evaluation half composition:", eval_counts)
+    with open(OUT_DIR / "e4_hyundai_split.json", "w") as f:
         json.dump({"adapt_size": int(len(kia_adapt)), "eval_size": int(len(kia_eval)),
                    "eval_composition": {k: int(v) for k, v in eval_counts.items()}}, f, indent=2)
     strategies = [
@@ -756,22 +756,22 @@ def main():
             pr = predict_proba_nn(m, Xe)
             score, pred = 1 - pr[:, 0], (pr.argmax(1) > 0).astype(int)
             row = dict(Strategy=name, Repeat=r,
-                       Kia_All_F1=f1_score(yk_e, pred, zero_division=0),
-                       Kia_All_AUROC=roc_auc_score(yk_e, score),
-                       Kia_All_Recall=pred[yk_e == 1].mean(), Kia_FPR=pred[yk_e == 0].mean(),
-                       Kia_Fuzzy_Recall=pred[atk_e == "Fuzzy"].mean(),
+                       Hyundai_All_F1=f1_score(yk_e, pred, zero_division=0),
+                       Hyundai_All_AUROC=roc_auc_score(yk_e, score),
+                       Hyundai_All_Recall=pred[yk_e == 1].mean(), Hyundai_FPR=pred[yk_e == 0].mean(),
+                       Hyundai_Fuzzy_Recall=pred[atk_e == "Fuzzy"].mean(),
                        Fixed_Injections_Flagged_of_3=int((predict_proba_nn(m, sc_t.transform(
                            X_car[fixed_sig_idx][:, idx]).astype(np.float32)).argmax(1) > 0).sum()))
             e4_rows.append(row)
             if r == 0:
                 xai_models[name] = (m, idx, sc_s, sc_t)
-            print(f"  repeat {r} {name:24s} F1={row['Kia_All_F1']:.4f} AUROC={row['Kia_All_AUROC']:.4f} "
-                  f"Recall={row['Kia_All_Recall']:.4f} FPR={row['Kia_FPR']:.4f}", flush=True)
+            print(f"  repeat {r} {name:24s} F1={row['Hyundai_All_F1']:.4f} AUROC={row['Hyundai_All_AUROC']:.4f} "
+                  f"Recall={row['Hyundai_All_Recall']:.4f} FPR={row['Hyundai_FPR']:.4f}", flush=True)
     # reference points: trivial all-attack predictor and an in-domain supervised upper bound
     triv = np.ones_like(yk_e)
     e4_rows.append(dict(Strategy="Reference: predict all frames as attack", Repeat=0,
-                        Kia_All_F1=f1_score(yk_e, triv), Kia_All_AUROC=0.5, Kia_All_Recall=1.0, Kia_FPR=1.0,
-                        Kia_Fuzzy_Recall=1.0, Fixed_Injections_Flagged_of_3=3))
+                        Hyundai_All_F1=f1_score(yk_e, triv), Hyundai_All_AUROC=0.5, Hyundai_All_Recall=1.0, Hyundai_FPR=1.0,
+                        Hyundai_Fuzzy_Recall=1.0, Fixed_Injections_Flagged_of_3=3))
     for r in range(CFG["repeats"]):
         idx = IDX_ID + IDX_BYTES + IDX_STATS
         sc = StandardScaler().fit(Xk_a[:, idx])
@@ -779,10 +779,10 @@ def main():
                      sc.transform(Xk_a[:, idx]).astype(np.float32), yk_a, 2, True, 7000 + r)
         pr = predict_proba_nn(m, sc.transform(Xk_e[:, idx]).astype(np.float32))
         pred = pr.argmax(1)
-        e4_rows.append(dict(Strategy="Reference: BSAN trained on labeled Kia (upper bound)", Repeat=r,
-                            Kia_All_F1=f1_score(yk_e, pred), Kia_All_AUROC=roc_auc_score(yk_e, pr[:, 1]),
-                            Kia_All_Recall=pred[yk_e == 1].mean(), Kia_FPR=pred[yk_e == 0].mean(),
-                            Kia_Fuzzy_Recall=pred[atk_e == "Fuzzy"].mean(),
+        e4_rows.append(dict(Strategy="Reference: BSAN trained on labeled Hyundai (upper bound)", Repeat=r,
+                            Hyundai_All_F1=f1_score(yk_e, pred), Hyundai_All_AUROC=roc_auc_score(yk_e, pr[:, 1]),
+                            Hyundai_All_Recall=pred[yk_e == 1].mean(), Hyundai_FPR=pred[yk_e == 0].mean(),
+                            Hyundai_Fuzzy_Recall=pred[atk_e == "Fuzzy"].mean(),
                             Fixed_Injections_Flagged_of_3=int((predict_proba_nn(m, sc.transform(
                                 X_car[fixed_sig_idx][:, idx]).astype(np.float32)).argmax(1) == 1).sum())))
     e4_all = pd.DataFrame(e4_rows)
@@ -795,7 +795,7 @@ def main():
     # paired tests GRL vs non-GRL (AUROC, F1) across repeats
     sig4 = []
     for a, b in [("GRL-BSAN (with CAN ID)", "BSAN (with CAN ID)"), ("GRL-BSAN (no CAN ID)", "BSAN (no CAN ID)")]:
-        for metric in ["Kia_All_F1", "Kia_All_AUROC"]:
+        for metric in ["Hyundai_All_F1", "Hyundai_All_AUROC"]:
             va = e4_all[e4_all.Strategy == a].sort_values("Repeat")[metric].to_numpy()
             vb = e4_all[e4_all.Strategy == b].sort_values("Repeat")[metric].to_numpy()
             t, p = stats.ttest_rel(va, vb) if len(va) > 1 else (float("nan"), float("nan"))
@@ -969,7 +969,7 @@ def _fig_rest(e2, e2_oof, y_dd, e4, shap_store, attn_df, grl_hist, grey, orange,
     # Fig 5 cross-vehicle
     d = e4
     fig, axes = plt.subplots(1, 2, figsize=(9, 3.8))
-    for ax, metric in zip(axes, ["Kia_All_F1", "Kia_All_AUROC"]):
+    for ax, metric in zip(axes, ["Hyundai_All_F1", "Hyundai_All_AUROC"]):
         ax.barh(d.Strategy, d[f"{metric}_mean"], xerr=d[f"{metric}_std"].fillna(0), capsize=3,
                 color=[blue if "GRL" in s else (grey if "Reference" in s else orange) for s in d.Strategy])
         ax.set_xlim(0, 1); ax.set_title(metric.replace("_", " "))
@@ -982,7 +982,7 @@ def _fig_rest(e2, e2_oof, y_dd, e4, shap_store, attn_df, grl_hist, grey, orange,
         fn, s, t = shap_store[name]
         x = np.arange(len(fn))
         ax.bar(x - 0.2, s / s.sum(), 0.4, label="Ford (source)", color=orange)
-        ax.bar(x + 0.2, t / t.sum(), 0.4, label="Kia (target)", color=blue)
+        ax.bar(x + 0.2, t / t.sum(), 0.4, label="Hyundai (target)", color=blue)
         ax.set_xticks(x); ax.set_xticklabels(fn, rotation=60, fontsize=8); ax.set_title(name)
         ax.set_ylabel("Normalised mean |SHAP|")
     axes[0].legend(frameon=False)
@@ -1009,7 +1009,7 @@ def _fig_rest(e2, e2_oof, y_dd, e4, shap_store, attn_df, grl_hist, grey, orange,
         ax2.set_ylim(0, 1.05)
         l1, n1 = ax1.get_legend_handles_labels(); l2, n2 = ax2.get_legend_handles_labels()
         ax1.legend(l1 + l2, n1 + n2, frameon=False, fontsize=8, loc="center right")
-        ax1.set_title("GRL-BSAN training (Ford source, unlabeled Kia target)")
+        ax1.set_title("GRL-BSAN training (Ford source, unlabeled Hyundai target)")
         fig.tight_layout(); fig.savefig(FIG_DIR / "fig_grl_training.png", dpi=300); plt.close(fig)
 
 
