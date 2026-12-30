@@ -89,6 +89,11 @@ def main():
     ys, caps, sigs = y_all[gsub], cap_all[gsub], sig_all[gsub]
     folds = sorted(np.unique(caps))
     print(f"Frames {len(df)}; subsample {len(gsub)}; folds {folds}")
+    # fuzzing frames that carry the correlated-signal identifier 0x6e0 in each fold's capped training sample
+    fz = [dict(Fold=k, Fuzzing_Frames_On_0x6e0=int(((caps != k) & (ys == CLASSES.index("Fuzzing"))
+                                                    & (X_all[gsub, 0] == 0x6E0)).sum())) for k in folds]
+    pd.DataFrame(fz).to_csv(out / "supp_road_fuzz_0x6e0_check.csv", index=False)
+    print(pd.DataFrame(fz).to_string(index=False))
 
     # ---------------- P4: capped test (seen/novel) and natural prevalence
     p4, nat = [], []
@@ -103,7 +108,8 @@ def main():
             d = all_rules(Xtr, ytr, X_all[test_all])
             te = np.where(caps == k)[0]
             pos = pd.Series(np.arange(len(test_all)), index=test_all)
-            tr_s = set(sigs[caps != k])
+            # 'seen' = the signature occurs in the data this rule was trained on
+            tr_s = set(sigs[caps != k]) if train == "capped" else set(sig_all[cap_all != k])
             seen[te] = np.array([x in tr_s for x in sigs[te]])
             for name, p in d.items():
                 preds_all.setdefault(name, np.full(len(df), -1))[test_all] = p

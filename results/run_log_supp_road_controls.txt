@@ -1,0 +1,83 @@
+Frames 1665289; subsample 19055; benign 0xd0 frames 44378; with byte2=0x0C 11221, byte2=0x04 33157
+  [original     ] RandomForest seed 300: Fuzzing 1.000 Correlat 1.000 MaxSpeed 1.000 ReverseL 0.755 ReverseL 0.979 | capped FPR 0.0021 natural FPR 0.0024
+  [original     ] RandomForest seed 301: Fuzzing 1.000 Correlat 1.000 MaxSpeed 1.000 ReverseL 0.746 ReverseL 0.979 | capped FPR 0.0021 natural FPR 0.0023
+  [original     ] RandomForest seed 302: Fuzzing 1.000 Correlat 1.000 MaxSpeed 1.000 ReverseL 0.762 ReverseL 0.980 | capped FPR 0.0021 natural FPR 0.0024
+  [original     ] XGBoost      seed 300: Fuzzing 1.000 Correlat 1.000 MaxSpeed 1.000 ReverseL 0.609 ReverseL 0.997 | capped FPR 0.0026 natural FPR 0.0025
+  [original     ] XGBoost      seed 301: Fuzzing 1.000 Correlat 1.000 MaxSpeed 1.000 ReverseL 0.609 ReverseL 0.997 | capped FPR 0.0026 natural FPR 0.0025
+  [original     ] XGBoost      seed 302: Fuzzing 1.000 Correlat 1.000 MaxSpeed 1.000 ReverseL 0.609 ReverseL 0.997 | capped FPR 0.0026 natural FPR 0.0025
+  [original     ] BSAN         seed 300: Fuzzing 1.000 Correlat 1.000 MaxSpeed 1.000 ReverseL 0.575 ReverseL 0.995 | capped FPR 0.0071 natural FPR 0.0084
+  [original     ] BSAN         seed 301: Fuzzing 1.000 Correlat 1.000 MaxSpeed 1.000 ReverseL 0.671 ReverseL 0.991 | capped FPR 0.0082 natural FPR 0.0086
+  [original     ] BSAN         seed 302: Fuzzing 1.000 Correlat 1.000 MaxSpeed 1.000 ReverseL 0.569 ReverseL 0.967 | capped FPR 0.0060 natural FPR 0.0063
+  [masked       ] RandomForest seed 300: Fuzzing 1.000 Correlat 1.000 MaxSpeed 0.944 ReverseL 0.993 ReverseL 0.964 | capped FPR 0.0147 natural FPR 0.0154
+  [masked       ] RandomForest seed 301: Fuzzing 0.999 Correlat 1.000 MaxSpeed 0.945 ReverseL 0.989 ReverseL 0.963 | capped FPR 0.0143 natural FPR 0.0151
+  [masked       ] RandomForest seed 302: Fuzzing 1.000 Correlat 1.000 MaxSpeed 0.946 ReverseL 0.990 ReverseL 0.964 | capped FPR 0.0145 natural FPR 0.0153
+  [masked       ] XGBoost      seed 300: Fuzzing 0.999 Correlat 1.000 MaxSpeed 0.897 ReverseL 0.605 ReverseL 0.878 | capped FPR 0.0092 natural FPR 0.0098
+  [masked       ] XGBoost      seed 301: Fuzzing 0.999 Correlat 1.000 MaxSpeed 0.897 ReverseL 0.605 ReverseL 0.878 | capped FPR 0.0092 natural FPR 0.0098
+  [masked       ] XGBoost      seed 302: Fuzzing 0.999 Correlat 1.000 MaxSpeed 0.897 ReverseL 0.605 ReverseL 0.878 | capped FPR 0.0092 natural FPR 0.0098
+  [masked       ] BSAN         seed 300: Fuzzing 1.000 Correlat 1.000 MaxSpeed 0.923 ReverseL 0.943 ReverseL 0.999 | capped FPR 0.0157 natural FPR 0.0162
+  [masked       ] BSAN         seed 301: Fuzzing 0.999 Correlat 1.000 MaxSpeed 0.943 ReverseL 0.949 ReverseL 0.996 | capped FPR 0.0146 natural FPR 0.0158
+  [masked       ] BSAN         seed 302: Fuzzing 1.000 Correlat 1.000 MaxSpeed 0.974 ReverseL 0.987 ReverseL 0.947 | capped FPR 0.0169 natural FPR 0.0167
+  [injected_only] RandomForest seed 300: Fuzzing 1.000 Correlat 1.000 MaxSpeed 1.000 ReverseL 0.770 ReverseL 0.997 | capped FPR 0.0103 natural FPR 0.0096
+  [injected_only] RandomForest seed 301: Fuzzing 1.000 Correlat 1.000 MaxSpeed 1.000 ReverseL 0.770 ReverseL 0.997 | capped FPR 0.0103 natural FPR 0.0096
+  [injected_only] RandomForest seed 302: Fuzzing 1.000 Correlat 1.000 MaxSpeed 1.000 ReverseL 0.770 ReverseL 0.997 | capped FPR 0.0103 natural FPR 0.0096
+  [injected_only] XGBoost      seed 300: Fuzzing 1.000 Correlat 1.000 MaxSpeed 1.000 ReverseL 0.770 ReverseL 0.997 | capped FPR 0.0103 natural FPR 0.0096
+  [injected_only] XGBoost      seed 301: Fuzzing 1.000 Correlat 1.000 MaxSpeed 1.000 ReverseL 0.770 ReverseL 0.997 | capped FPR 0.0103 natural FPR 0.0096
+  [injected_only] XGBoost      seed 302: Fuzzing 1.000 Correlat 1.000 MaxSpeed 1.000 ReverseL 0.770 ReverseL 0.997 | capped FPR 0.0103 natural FPR 0.0096
+  [injected_only] BSAN         seed 300: Fuzzing 1.000 Correlat 1.000 MaxSpeed 1.000 ReverseL 1.000 ReverseL 1.000 | capped FPR 0.0222 natural FPR 0.0218
+  [injected_only] BSAN         seed 301: Fuzzing 0.999 Correlat 1.000 MaxSpeed 1.000 ReverseL 1.000 ReverseL 1.000 | capped FPR 0.0176 natural FPR 0.0164
+  [injected_only] BSAN         seed 302: Fuzzing 0.999 Correlat 1.000 MaxSpeed 1.000 ReverseL 1.000 ReverseL 1.000 | capped FPR 0.0245 natural FPR 0.0243
+                   Natural_Recall  Natural_FPR  Capped_Recall  Capped_FPR
+Model        Fold                                                        
+BSAN         1           0.753554     0.006759       0.820257    0.005896
+             2           0.988564     0.008819       0.990253    0.008247
+             3           0.903000     0.007796       0.900920    0.007307
+RandomForest 1           0.930456     0.005245       0.954356    0.003905
+             2           0.905801     0.000051       0.928484    0.000000
+             3           0.957016     0.001355       0.951539    0.002016
+XGBoost      1           0.744090     0.002611       0.814093    0.001838
+             2           0.951574     0.003073       0.960526    0.003535
+             3           0.957043     0.001966       0.951682    0.002520
+  operating points RandomForest seed 300 done
+  operating points RandomForest seed 301 done
+  operating points RandomForest seed 302 done
+  operating points XGBoost seed 300 done
+  operating points XGBoost seed 301 done
+  operating points XGBoost seed 302 done
+  operating points BSAN seed 300 done
+  operating points BSAN seed 301 done
+  operating points BSAN seed 302 done
+  RF all-frames fold 1 done (57.3 min)
+  RF all-frames fold 2 done (58.1 min)
+  RF all-frames fold 3 done (58.9 min)
+                                   Capped_Recall  Capped_Recall_Seen  Capped_Recall_Novel  Capped_FPR  Natural_Recall  Natural_FPR  Precision  False_Alarms     Bursts    FA_on_0xd0  FA_Inside_Injection_Interval  FA_Coolant_Capture  FA_Top2_Captures_Share
+Model        Training   Threshold                                                                                                                                                                                                                             
+RandomForest capped     argmax          0.943397            1.000000             0.913245    0.002083        0.931643     0.002365   0.884441   3863.666667  35.000000   3851.000000                    545.000000         1567.666667                0.727960
+                        0.5             0.946988            1.000000             0.918749    0.002250        0.936137     0.002570   0.876207   4198.666667  50.333333   4185.666667                    569.333333         1583.666667                0.694484
+                        0.7             0.857548            1.000000             0.781664    0.001250        0.831338     0.001551   0.912349   2534.333333  28.666667   2523.333333                    431.000000         1482.000000                0.821200
+                        0.8             0.807985            0.999456             0.705989    0.000833        0.773650     0.000965   0.939688   1576.000000  24.333333   1565.000000                    399.333333         1321.666667                0.966908
+                        0.9             0.758375            0.999184             0.630096    0.000444        0.724596     0.000376   0.974017    613.666667  19.666667    602.666667                    263.000000          397.666667                0.971637
+                        0.95            0.726766            0.999184             0.581650    0.000250        0.697763     0.000173   0.987398    282.666667  18.000000    271.666667                     53.333333           79.000000                0.936957
+                        0.99            0.666808            0.999184             0.489753    0.000250        0.603665     0.000102   0.991334    167.000000  16.333333    156.000000                      0.000000            0.000000                0.918140
+XGBoost      capped     argmax          0.916088            1.000000             0.871388    0.002583        0.902804     0.002539   0.873548   4148.000000  81.000000   3203.000000                    653.000000            0.000000                0.490839
+                        0.5             0.916088            1.000000             0.871388    0.002833        0.902804     0.002716   0.865945   4436.000000  88.000000   3491.000000                    653.000000           16.000000                0.461452
+                        0.7             0.912686            0.999592             0.866391    0.001833        0.899937     0.001855   0.904067   3031.000000  75.000000   2888.000000                    122.000000            0.000000                0.599802
+                        0.8             0.906733            0.999592             0.857267    0.001833        0.893100     0.001537   0.918657   2510.000000  72.000000   2374.000000                    115.000000            0.000000                0.657769
+                        0.9             0.892417            0.999592             0.835325    0.001333        0.879616     0.001052   0.942000   1719.000000  52.000000   1625.000000                     73.000000            0.000000                0.835369
+                        0.95            0.863501            0.999592             0.791006    0.000917        0.855797     0.000751   0.956814   1226.000000  35.000000   1195.000000                     15.000000            0.000000                0.911909
+                        0.99            0.793622            0.997961             0.684771    0.000583        0.775457     0.000339   0.978026    553.000000  23.000000    537.000000                      4.000000            0.000000                0.965642
+BSAN         capped     argmax          0.912686            1.000000             0.866174    0.007083        0.897858     0.007734   0.694136  12633.666667  58.333333  12527.666667                   1652.333333          962.666667                0.273765
+                        0.5             0.912733            1.000000             0.866247    0.007083        0.897900     0.007746   0.693834  12652.666667  58.333333  12546.333333                   1653.000000          974.333333                0.273414
+                        0.7             0.909379            1.000000             0.861105    0.006694        0.893961     0.007427   0.701732  12131.666667  60.000000  12053.000000                   1498.333333          808.333333                0.279755
+                        0.8             0.908434            1.000000             0.859657    0.006472        0.893058     0.007230   0.707004  11810.333333  58.666667  11738.666667                   1456.333333          748.000000                0.283788
+                        0.9             0.906969            1.000000             0.857412    0.006194        0.891661     0.006984   0.713714  11409.000000  58.666667  11356.666667                   1377.000000          642.333333                0.287852
+                        0.95            0.905315            1.000000             0.854877    0.005778        0.889225     0.006473   0.728093  10573.333333  59.333333  10528.333333                   1325.666667          528.666667                0.295776
+                        0.99            0.830522            0.989532             0.745818    0.003389        0.825026     0.004055   0.801331   6623.333333  46.666667   6587.333333                    760.333333          315.000000                0.436105
+RandomForest all frames argmax          0.835294            0.980650             0.743049    0.001167        0.825803     0.001323   0.923833   2161.000000  19.000000   2150.000000                    398.000000         1469.000000                0.991671
+                        0.5             0.837987            0.980650             0.747451    0.001167        0.828607     0.001323   0.924039   2162.000000  19.000000   2151.000000                    398.000000         1470.000000                0.991674
+                        0.7             0.745571            0.975173             0.599861    0.000583        0.719376     0.000536   0.963093    875.000000  22.000000    864.000000                    370.000000          662.000000                0.979429
+                        0.8             0.727711            0.975173             0.570667    0.000333        0.700977     0.000271   0.980521    442.000000  19.000000    431.000000                    196.000000          234.000000                0.961538
+                        0.9             0.719348            0.973713             0.557924    0.000250        0.690769     0.000126   0.990692    206.000000  17.000000    195.000000                      0.000000            0.000000                0.932039
+                        0.95            0.692984            0.973713             0.514829    0.000250        0.659893     0.000125   0.990354    204.000000  16.000000    193.000000                      0.000000            0.000000                0.936275
+                        0.99            0.580298            0.973713             0.330630    0.000167        0.507750     0.000089   0.991083    145.000000  15.000000    134.000000                      0.000000            0.000000                0.910345
+
+Runtime 58.9 min

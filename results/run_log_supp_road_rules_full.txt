@@ -13,6 +13,10 @@ max_engine_coolant_temp_attack_masquerade                            43         
      reverse_light_on_attack_2_masquerade                          3690                0
      reverse_light_on_attack_3_masquerade                          2350                0
 Frames 1665289; subsample 19055; folds [np.int64(1), np.int64(2), np.int64(3)]
+ Fold  Fuzzing_Frames_On_0x6e0
+    1                        0
+    2                        1
+    3                        1
   [capped] BV k=1               capped recall 0.966 (seen 1.000, novel 0.948) FPR 0.0380 | natural recall 0.992 FPR 0.0387 prec 0.332 FA 63285
   [capped] BV k=2               capped recall 0.966 (seen 1.000, novel 0.948) FPR 0.0354 | natural recall 0.992 FPR 0.0359 prec 0.349 FA 58648
   [capped] BV k=3               capped recall 0.964 (seen 1.000, novel 0.945) FPR 0.0260 | natural recall 0.990 FPR 0.0255 prec 0.430 FA 41602
@@ -23,16 +27,16 @@ Frames 1665289; subsample 19055; folds [np.int64(1), np.int64(2), np.int64(3)]
   [capped] BV k=8               capped recall 0.343 (seen 0.961, novel 0.013) FPR 0.0000 | natural recall 0.212 FPR 0.0000 prec 0.998 FA 11
   [capped] BV strict majority   capped recall 0.962 (seen 1.000, novel 0.942) FPR 0.0209 | natural recall 0.989 FPR 0.0206 prec 0.482 FA 33708
   [capped] Benign-Range         capped recall 0.576 (seen 0.943, novel 0.381) FPR 0.0367 | natural recall 0.577 FPR 0.0387 prec 0.224 FA 63299
-  [full] BV k=1               capped recall 0.701 (seen 0.970, novel 0.558) FPR 0.0095 | natural recall 0.725 FPR 0.0096 prec 0.596 FA 15623
-  [full] BV k=2               capped recall 0.431 (seen 0.945, novel 0.158) FPR 0.0014 | natural recall 0.370 FPR 0.0015 prec 0.825 FA 2489
-  [full] BV k=3               capped recall 0.336 (seen 0.943, novel 0.012) FPR 0.0002 | natural recall 0.212 FPR 0.0001 prec 0.969 FA 216
-  [full] BV k=4               capped recall 0.329 (seen 0.943, novel 0.002) FPR 0.0000 | natural recall 0.201 FPR 0.0000 prec 0.998 FA 11
-  [full] BV k=5               capped recall 0.328 (seen 0.943, novel 0.000) FPR 0.0000 | natural recall 0.199 FPR 0.0000 prec 0.998 FA 11
-  [full] BV k=6               capped recall 0.327 (seen 0.942, novel 0.000) FPR 0.0000 | natural recall 0.198 FPR 0.0000 prec 0.998 FA 11
-  [full] BV k=7               capped recall 0.114 (seen 0.327, novel 0.000) FPR 0.0000 | natural recall 0.025 FPR 0.0000 prec 0.994 FA 5
-  [full] BV k=8               capped recall 0.113 (seen 0.325, novel 0.000) FPR 0.0000 | natural recall 0.025 FPR 0.0000 prec 0.994 FA 5
-  [full] BV strict majority   capped recall 0.328 (seen 0.943, novel 0.000) FPR 0.0000 | natural recall 0.199 FPR 0.0000 prec 0.998 FA 11
-  [full] Benign-Range         capped recall 0.189 (seen 0.330, novel 0.114) FPR 0.0133 | natural recall 0.101 FPR 0.0136 prec 0.127 FA 22165
+  [full] BV k=1               capped recall 0.701 (seen 0.910, novel 0.569) FPR 0.0095 | natural recall 0.725 FPR 0.0096 prec 0.596 FA 15623
+  [full] BV k=2               capped recall 0.431 (seen 0.848, novel 0.167) FPR 0.0014 | natural recall 0.370 FPR 0.0015 prec 0.825 FA 2489
+  [full] BV k=3               capped recall 0.336 (seen 0.844, novel 0.013) FPR 0.0002 | natural recall 0.212 FPR 0.0001 prec 0.969 FA 216
+  [full] BV k=4               capped recall 0.329 (seen 0.844, novel 0.003) FPR 0.0000 | natural recall 0.201 FPR 0.0000 prec 0.998 FA 11
+  [full] BV k=5               capped recall 0.328 (seen 0.844, novel 0.000) FPR 0.0000 | natural recall 0.199 FPR 0.0000 prec 0.998 FA 11
+  [full] BV k=6               capped recall 0.327 (seen 0.843, novel 0.000) FPR 0.0000 | natural recall 0.198 FPR 0.0000 prec 0.998 FA 11
+  [full] BV k=7               capped recall 0.114 (seen 0.293, novel 0.000) FPR 0.0000 | natural recall 0.025 FPR 0.0000 prec 0.994 FA 5
+  [full] BV k=8               capped recall 0.113 (seen 0.291, novel 0.000) FPR 0.0000 | natural recall 0.025 FPR 0.0000 prec 0.994 FA 5
+  [full] BV strict majority   capped recall 0.328 (seen 0.844, novel 0.000) FPR 0.0000 | natural recall 0.199 FPR 0.0000 prec 0.998 FA 11
+  [full] Benign-Range         capped recall 0.189 (seen 0.295, novel 0.121) FPR 0.0133 | natural recall 0.101 FPR 0.0136 prec 0.127 FA 22165
   [capped] held-out Fuzzing          BV k=1               recall 0.002 FPR 0.0371
   [capped] held-out Fuzzing          BV k=2               recall 0.002 FPR 0.0354
   [capped] held-out Fuzzing          BV k=3               recall 0.000 FPR 0.0260
